@@ -10,6 +10,8 @@
 ══════════════════════════════════════ */
 html {
   scroll-behavior: smooth;
+  overflow-x: hidden;
+  box-sizing: border-box;
 }
 
 body {
@@ -449,3 +451,162 @@ body {
 .number-glow {
   animation: numberGlow 3s ease-in-out infinite;
 }
+
+/* ══════════════════════════════════════
+   MOBILE RESPONSIVE LAYOUT
+   Semua layout mobile menggunakan class CSS
+   agar tidak bergantung pada Tailwind purge
+══════════════════════════════════════ */
+
+/* ── Section padding global ── */
+.section-pad {
+  padding: 60px 16px;
+}
+@media (min-width: 640px) {
+  .section-pad { padding: 80px 32px; }
+}
+@media (min-width: 1024px) {
+  .section-pad { padding: 100px 60px; }
+}
+
+/* ── About: layout wrapper ── */
+.about-layout {
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+  max-width: 1100px;
+  margin: 0 auto;
+  align-items: center;
+}
+@media (min-width: 1024px) {
+  .about-layout {
+    flex-direction: row;
+    gap: 70px;
+    align-items: center;
+  }
+}
+
+/* ── About: photo column ── */
+.about-photo-col {
+  width: 100%;
+  max-width: 320px;
+  position: relative;
+  flex-shrink: 0;
+}
+@media (min-width: 640px) {
+  .about-photo-col { max-width: 380px; }
+}
+@media (min-width: 1024px) {
+  .about-photo-col { width: 420px; max-width: 420px; }
+}
+
+/* ── About: content column ── */
+.about-content-col {
+  width: 100%;
+  min-width: 0;
+}
+
+/* ── About: info cards grid ── */
+.about-info-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+  margin: 28px 0;
+}
+@media (min-width: 480px) {
+  .about-info-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+/* ── About: info card item ── */
+.about-info-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+.about-info-text {
+  min-width: 0;
+  flex: 1;
+}
+.about-info-label {
+  font-size: 0.72rem;
+  color: #64748b;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+.about-info-val {
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: #e2e8f0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.about-info-val.green { color: #22c55e; }
+
+/* ── Skills: layout wrapper ── */
+.skills-layout {
+  display: flex;
+  flex-direction: column;
+  gap: 48px;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+@media (min-width: 1024px) {
+  .skills-layout {
+    flex-direction: row;
+    gap: 60px;
+  }
+  .skills-bars-col,
+  .skills-icons-col {
+    width: 50%;
+  }
+}
+
+/* ── Skills: tech icon grid ── */
+.tech-icon-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+@media (min-width: 400px) {
+  .tech-icon-grid { grid-template-columns: repeat(3, 1fr); gap: 12px; }
+}
+@media (min-width: 1024px) {
+  .tech-icon-grid { grid-template-columns: repeat(4, 1fr); }
+}
+
+/* ── Contact: form grid ── */
+.contact-form-row {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+@media (min-width: 480px) {
+  .contact-form-row {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+/* ── Hero: name heading responsive ── */
+.hero-name {
+  font-size: clamp(2rem, 8vw, 5rem);
+  font-weight: 800;
+  color: white;
+  letter-spacing: -2px;
+  line-height: 1.05;
+  margin-bottom: 12px;
+}
+
+/* ── Floating cards: hide on very small screens ── */
+@media (max-width: 480px) {
+  .float-card-1,
+  .float-card-2 {
+    display: none;
+  }
+}
+

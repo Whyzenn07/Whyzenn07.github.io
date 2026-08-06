@@ -94,8 +94,8 @@ export default function Contact() {
   return (
     <section
       id="contact"
-      className="relative z-[1] border-t border-[rgba(0,180,255,0.12)]"
-      style={{ padding: '100px 60px', background: '#0d1426' }}
+      className="relative z-[1] border-t border-[rgba(0,180,255,0.12)] section-pad"
+      style={{ background: '#0d1426' }}
     >
       <Toast type={toast.type} message={toast.message} onClose={clearToast} />
 
@@ -216,7 +216,7 @@ export default function Contact() {
             onSubmit={handleSubmit}
             className="bg-[#111827] border border-[rgba(0,180,255,0.12)] rounded-[24px] p-9"
           >
-            <div className="grid grid-cols-2 gap-4 mb-5">
+            <div className="contact-form-row">
               <div>
                 <label className="block text-[0.82rem] font-bold text-[#64748b]
                                   uppercase tracking-[0.06em] mb-2">

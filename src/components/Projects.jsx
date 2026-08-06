@@ -32,8 +32,8 @@ export default function Projects() {
   return (
     <section
       id="projects"
-      className="relative z-[1] border-t border-[rgba(0,180,255,0.12)]"
-      style={{ padding: "100px 60px", background: "#0d1426" }}
+      className="relative z-[1] border-t border-[rgba(0,180,255,0.12)] section-pad"
+      style={{ background: "#0d1426" }}
     >
       {/* Header */}
       <div

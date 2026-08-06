@@ -59,8 +59,8 @@ export default function Skills() {
   return (
     <section
       id="skills"
-      className="relative z-[1] border-t border-[rgba(0,180,255,0.12)]"
-      style={{ padding: '100px 60px', background: '#080d18' }}
+      className="relative z-[1] border-t border-[rgba(0,180,255,0.12)] section-pad"
+      style={{ background: '#080d18' }}
     >
       {/* Header */}
       <div ref={heading.ref} className={`fade-up ${heading.visible ? 'visible' : ''} text-center mb-[60px]`}>
@@ -75,10 +75,11 @@ export default function Skills() {
         </p>
       </div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-[60px] max-w-[1100px] mx-auto items-start">
+      {/* Layout: skills-layout dari CSS (flex-col mobile, flex-row desktop) */}
+      <div className="skills-layout">
 
         {/* Left: Progress Bars */}
-        <div ref={bars.ref} className={`fade-up ${bars.visible ? 'visible' : ''}`}>
+        <div ref={bars.ref} className={`fade-up ${bars.visible ? 'visible' : ''} skills-bars-col`}>
           <h4 className="font-mono text-[1rem] font-bold text-[#00c8ff] mb-7 flex items-center gap-2">
             ⚡ Proficiency Level
           </h4>
@@ -87,17 +88,19 @@ export default function Skills() {
           ))}
         </div>
 
-        {/* Right: Tech Icon Grid dengan stagger pop-in */}
-        <div ref={icons.ref} className={`fade-up delay-1 ${icons.visible ? 'visible' : ''}`}>
+        {/* Right: Tech Icon Grid */}
+        <div ref={icons.ref} className={`fade-up delay-1 ${icons.visible ? 'visible' : ''} skills-icons-col`}>
           <h4 className="font-mono text-[1rem] font-bold text-[#00c8ff] mb-7 flex items-center gap-2">
             🛠️ Tech Stack
           </h4>
-          <div className="grid grid-cols-4 gap-[14px]">
+
+          {/* tech-icon-grid: 3 kolom mobile, 4 kolom desktop (dari CSS) */}
+          <div className="tech-icon-grid">
             {skills.icons.map((item, i) => (
               <div
                 key={item.name}
                 className={`bg-[#111827] border border-[rgba(0,180,255,0.12)] rounded-[14px]
-                            p-4 text-center cursor-default
+                            p-3 text-center cursor-default
                             hover:border-[#00c8ff] hover:bg-[rgba(0,200,255,0.06)]
                             hover:-translate-y-[5px]
                             hover:shadow-[0_10px_30px_rgba(0,200,255,0.15)]
@@ -105,19 +108,20 @@ export default function Skills() {
                             ${icons.visible ? 'tech-icon-anim' : 'opacity-0'}`}
                 style={{ animationDelay: icons.visible ? `${i * 0.055}s` : '0s' }}
               >
-                <div className="text-[1.7rem] mb-[6px] transition-transform duration-200
-                                group-hover:scale-110">
+                <div style={{ fontSize: '1.6rem', marginBottom: 4 }}>
                   {item.icon}
                 </div>
-                <div className="font-mono text-[0.7rem] text-[#64748b] font-bold
-                                group-hover:text-[#00c8ff] transition-colors duration-200">
+                <div style={{
+                  fontFamily: 'monospace', fontSize: '0.65rem',
+                  color: '#64748b', fontWeight: 700, lineHeight: 1.2
+                }}>
                   {item.name}
                 </div>
               </div>
             ))}
           </div>
 
-          {/* Certification / extra info */}
+          {/* Info card */}
           <div className="mt-8 p-5 bg-[#111827] border border-[rgba(0,180,255,0.12)]
                           rounded-[16px] flex items-start gap-4">
             <div className="text-[1.8rem] flex-shrink-0">🎯</div>

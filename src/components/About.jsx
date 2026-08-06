@@ -18,8 +18,11 @@ export default function About() {
     document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' })
 
   return (
-    <section id="about" className="relative z-[1] py-[100px] border-t border-[rgba(0,180,255,0.12)]"
-             style={{ padding: '100px 60px', background: '#080d18' }}>
+    <section
+      id="about"
+      className="relative z-[1] border-t border-[rgba(0,180,255,0.12)] section-pad"
+      style={{ background: '#080d18' }}
+    >
 
       {/* Section Header */}
       <div ref={heading.ref} className={`fade-up ${heading.visible ? 'visible' : ''} text-center mb-[70px]`}>
@@ -34,27 +37,23 @@ export default function About() {
         </p>
       </div>
 
-      {/* Grid */}
-      <div className="grid grid-cols-1 lg:grid-cols-[420px_1fr] gap-[70px] items-center max-w-[1100px] mx-auto">
+      {/* Layout: foto kiri, konten kanan */}
+      <div className="about-layout">
 
         {/* Photo Column */}
-        <div ref={photo.ref} className={`fade-up ${photo.visible ? 'visible' : ''} relative`}>
-          <div className="relative rounded-[28px] overflow-hidden aspect-[4/5] max-w-[420px]
-                          before:content-[''] before:absolute before:inset-[-10px] before:rounded-[34px]
-                          before:bg-gradient-to-br before:from-[#00c8ff] before:to-[#3b82f6]
-                          before:opacity-[0.12] before:-z-10"
-               style={{ borderRadius: 28 }}>
-
-            {/* Photo */}
-            <div className="relative overflow-hidden rounded-[28px] group"
-                 style={{ aspectRatio: '4/5' }}>
-              <img src={wahyuPhoto} alt={profile.name}
-                   className="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-105" />
-              {/* Bottom overlay */}
-              <div className="absolute bottom-0 left-0 right-0 h-[40%]
-                              bg-gradient-to-t from-[rgba(8,13,24,0.6)] to-transparent pointer-events-none" />
-            </div>
-
+        <div ref={photo.ref} className={`fade-up ${photo.visible ? 'visible' : ''} about-photo-col`}>
+          <div style={{ borderRadius: 28, overflow: 'hidden', aspectRatio: '4/5', position: 'relative' }}>
+            <img
+              src={wahyuPhoto}
+              alt={profile.name}
+              style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'top', display: 'block' }}
+            />
+            {/* Bottom overlay */}
+            <div style={{
+              position: 'absolute', bottom: 0, left: 0, right: 0, height: '40%',
+              background: 'linear-gradient(to top, rgba(8,13,24,0.6), transparent)',
+              pointerEvents: 'none'
+            }} />
           </div>
 
           {/* Floating: Experience */}
@@ -78,7 +77,7 @@ export default function About() {
         </div>
 
         {/* Content Column */}
-        <div ref={content.ref} className={`fade-up delay-1 ${content.visible ? 'visible' : ''}`}>
+        <div ref={content.ref} className={`fade-up delay-1 ${content.visible ? 'visible' : ''} about-content-col`}>
           <h3 className="text-[1.7rem] font-extrabold text-white tracking-[-0.5px] mb-5">
             Halo! Saya {profile.name} 👋
           </h3>
@@ -87,27 +86,27 @@ export default function About() {
             <p key={i} className="text-[#64748b] text-[0.97rem] leading-[1.85] mb-4">{para}</p>
           ))}
 
-          {/* Info Grid */}
-          <div className="grid grid-cols-2 gap-[14px] my-7">
+          {/* Info Grid — menggunakan CSS class, bukan Tailwind responsive prefix */}
+          <div className="about-info-grid">
             {[
               { icon: <LocationIcon />, label: 'Lokasi',     val: profile.location  },
               { icon: <EmailIcon />,    label: 'Email',      val: profile.email     },
               { icon: <EduIcon />,      label: 'Pendidikan', val: profile.education },
               { icon: <ClockIcon />,    label: 'Status',     val: 'Available ✓', green: true },
             ].map(item => (
-              <div key={item.label} className="flex items-center gap-[10px]">
-                <div className="w-9 h-9 flex-shrink-0 flex items-center justify-center
-                                bg-[rgba(0,200,255,0.08)] border border-[rgba(0,200,255,0.15)]
-                                rounded-[10px] text-[#00c8ff]">
+              <div key={item.label} className="about-info-item">
+                <div style={{
+                  width: 36, height: 36, flexShrink: 0,
+                  display: 'flex', alignItems: 'center', justifyContent: 'center',
+                  background: 'rgba(0,200,255,0.08)',
+                  border: '1px solid rgba(0,200,255,0.15)',
+                  borderRadius: 10, color: '#00c8ff'
+                }}>
                   {item.icon}
                 </div>
-                <div>
-                  <div className="text-[0.72rem] text-[#64748b] font-bold uppercase tracking-[0.05em]">
-                    {item.label}
-                  </div>
-                  <div className={`text-[0.88rem] font-bold ${item.green ? 'text-[#22c55e]' : 'text-[#e2e8f0]'}`}>
-                    {item.val}
-                  </div>
+                <div className="about-info-text">
+                  <div className="about-info-label">{item.label}</div>
+                  <div className={`about-info-val${item.green ? ' green' : ''}`}>{item.val}</div>
                 </div>
               </div>
             ))}

@@ -49,8 +49,8 @@ export default function Hero() {
       {/* ── Hero Section ── */}
       <section
         id="home"
-        className="relative min-h-screen flex flex-col justify-center overflow-hidden z-[1]"
-        style={{ padding: "140px 60px 80px" }}
+      className="relative min-h-screen flex flex-col justify-center overflow-hidden z-[1] section-pad"
+        style={{ paddingTop: 'clamp(100px, 15vw, 140px)', paddingBottom: 'clamp(50px, 8vw, 80px)' }}
       >
         <div className="flex flex-col lg:flex-row items-center gap-16 max-w-[1200px]">
           {/* ── LEFT: Text Content ── */}
