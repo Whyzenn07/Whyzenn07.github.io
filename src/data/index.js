@@ -14,7 +14,7 @@ export const profile = {
   github: "https://github.com/Whyzenn07",
   linkedin: "https://linkedin.com/in/wahyu-argoo-887594347",
   instagram: "https://instagram.com/wahyu_arzm",
-  cvLink: "/cv-wahyu-argo.pdf",
+  cvLink: "/cv.html",
   bio: [
     "Saya adalah seorang mahasiswa tingkat akhir sekaligus seorang Junior Full Stack Developer yang bersemangat dalam merancang dan membangun aplikasi web yang indah, cepat, dan mudah digunakan. Dengan pengalaman lebih dari 1 tahun, saya telah mengerjakan 20+ proyek — mulai dari web app, REST API, hingga UI/UX.",
     "Saya percaya bahwa kode yang baik bukan hanya yang berjalan dengan benar, tetapi juga yang mudah dibaca, dipelihara, dan dikembangkan. Clean code dan user experience adalah dua hal yang selalu saya prioritaskan.",

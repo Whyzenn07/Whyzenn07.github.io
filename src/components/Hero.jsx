@@ -128,7 +128,8 @@ export default function Hero() {
               <div className="w-px h-6 bg-[rgba(0,180,255,0.12)]" />
               <a
                 href={profile.cvLink}
-                download="CV-Wahyu-Argo-Mulyo.pdf"
+                target="_blank"
+                rel="noreferrer"
                 className="flex items-center gap-2 text-[#64748b] text-[0.9rem] font-semibold
                             hover:text-[#00c8ff] transition-colors duration-200"
               >

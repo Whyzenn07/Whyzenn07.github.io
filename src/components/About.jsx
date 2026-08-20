@@ -137,7 +137,8 @@ export default function About() {
               <ArrowIcon />
             </button>
             <a href={profile.cvLink}
-               download="CV-Wahyu-Argo-Mulyo.pdf"
+               target="_blank"
+               rel="noreferrer"
                className="inline-flex items-center gap-2 font-bold text-[0.95rem] px-7 py-[14px]
                           rounded-[14px] bg-transparent text-[#e2e8f0]
                           border-[1.5px] border-[rgba(0,180,255,0.12)]

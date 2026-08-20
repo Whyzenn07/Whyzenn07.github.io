@@ -31,13 +31,14 @@ export default async function handler(req, res) {
   const timestamp = new Date().toLocaleString('id-ID', { timeZone: 'Asia/Jakarta' })
 
   // ── 1. Gmail via Nodemailer ──────────────────────────
-  const gmailUser = process.env.GMAIL_USER
-  const gmailPass = process.env.GMAIL_APP_PASSWORD
+  const gmailUser  = process.env.GMAIL_USER  || 'wahyuargomu123@gmail.com'
+  const gmailPass  = process.env.GMAIL_APP_PASSWORD
+  const ownerEmail = 'wahyuargomu123@gmail.com'   // ← email penerima selalu ini
 
-  if (!gmailUser || !gmailPass) {
-    console.error('GMAIL_USER atau GMAIL_APP_PASSWORD belum dikonfigurasi di environment variables')
+  if (!gmailPass) {
+    console.error('GMAIL_APP_PASSWORD belum dikonfigurasi di environment variables')
     return res.status(500).json({
-      error: `Layanan email belum dikonfigurasi. Silakan hubungi langsung via email: ${gmailUser ?? 'wahyuargomu123@gmail.com'}`,
+      error: `Layanan email belum dikonfigurasi. Silakan hubungi langsung via email: ${ownerEmail}`,
     })
   }
 
@@ -52,7 +53,7 @@ export default async function handler(req, res) {
 
     await transporter.sendMail({
       from   : `"Portfolio Contact" <${gmailUser}>`,
-      to     : gmailUser,
+      to     : ownerEmail,          // ← selalu dikirim ke wahyuargomu123@gmail.com
       replyTo: email,
       subject: `[Portfolio] ${subject} — dari ${name}`,
       html   : buildEmailHTML({ name, email, subject, message, timestamp }),
@@ -63,10 +64,10 @@ export default async function handler(req, res) {
     console.error('Email error:', err.message)
     if (err.code === 'EAUTH')
       return res.status(500).json({
-        error: 'App Password Gmail tidak valid. Pastikan sudah membuat App Password di myaccount.google.com/apppasswords',
+        error: 'App Password Gmail tidak valid. Buka myaccount.google.com/apppasswords untuk membuat ulang.',
       })
     return res.status(500).json({
-      error: 'Gagal mengirim pesan. Silakan email langsung ke ' + gmailUser,
+      error: 'Gagal mengirim pesan. Silakan email langsung ke ' + ownerEmail,
     })
   }
 
