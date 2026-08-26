@@ -5,14 +5,14 @@
 // ══════════════════════════════════════════
 
 import { useState, useRef } from "react";
-import { projects } from "../data";
+import { projects, profile } from "../data";
 import { useFadeUp } from "../hooks/useFadeUp";
 
 const FILTERS = [
-  { key: "all",       label: "All"        },
-  { key: "frontend",  label: "Frontend"   },
+  { key: "all",       label: "All" },
   { key: "fullstack", label: "Full Stack" },
-  { key: "backend",   label: "Backend"    },
+  { key: "frontend",  label: "Frontend" },
+  { key: "ai-data",   label: "AI & Data" },
 ];
 
 export default function Projects() {
@@ -47,7 +47,7 @@ export default function Projects() {
           Featured <span className="text-grad">Projects</span>
         </h2>
         <p className="text-[#64748b] text-[1rem] max-w-[500px] mx-auto leading-[1.7]">
-          10+ proyek yang telah saya kerjakan — dari web app hingga REST API.
+          Koleksi proyek nyata yang telah saya kembangkan — mulai dari Full Stack, AI & Data Science, hingga Frontend interaktif.
         </p>
       </div>
 
@@ -82,7 +82,9 @@ export default function Projects() {
       {/* View All */}
       <div className="text-center">
         <a
-          href="#"
+          href={profile.github}
+          target="_blank"
+          rel="noopener noreferrer"
           className="inline-flex items-center gap-2 font-bold text-[0.95rem] px-7 py-[14px]
                      rounded-[14px] bg-transparent text-[#e2e8f0]
                      border-[1.5px] border-[rgba(0,180,255,0.12)]
@@ -90,7 +92,7 @@ export default function Projects() {
                      hover:-translate-y-0.5 hover:shadow-[0_8px_30px_rgba(0,200,255,0.1)]
                      transition-all duration-200"
         >
-          Lihat Semua 20+ Projects
+          Lihat Repositori Lainnya di GitHub
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none"
                stroke="currentColor" strokeWidth="2">
             <line x1="5" y1="12" x2="19" y2="12" />
@@ -136,28 +138,36 @@ function ProjectCard({ project, index }) {
 
         {/* Action links */}
         <div className="project-links">
-          <a
-            href={project.github}
-            onClick={(e) => e.stopPropagation()}
-            className="w-[34px] h-[34px] flex items-center justify-center
-                       bg-[rgba(8,13,24,0.85)] border border-[rgba(0,180,255,0.12)]
-                       rounded-lg text-[#e2e8f0] backdrop-blur-sm
-                       hover:border-[#00c8ff] hover:text-[#00c8ff] transition-all duration-200"
-            title="GitHub"
-          >
-            <GitHubIcon />
-          </a>
-          <a
-            href={project.demo}
-            onClick={(e) => e.stopPropagation()}
-            className="w-[34px] h-[34px] flex items-center justify-center
-                       bg-[rgba(8,13,24,0.85)] border border-[rgba(0,180,255,0.12)]
-                       rounded-lg text-[#e2e8f0] backdrop-blur-sm
-                       hover:border-[#00c8ff] hover:text-[#00c8ff] transition-all duration-200"
-            title="Live Demo"
-          >
-            <ExternalIcon />
-          </a>
+          {project.github && project.github !== "#" && (
+            <a
+              href={project.github}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={(e) => e.stopPropagation()}
+              className="w-[34px] h-[34px] flex items-center justify-center
+                         bg-[rgba(8,13,24,0.85)] border border-[rgba(0,180,255,0.12)]
+                         rounded-lg text-[#e2e8f0] backdrop-blur-sm
+                         hover:border-[#00c8ff] hover:text-[#00c8ff] transition-all duration-200"
+              title="GitHub Repository"
+            >
+              <GitHubIcon />
+            </a>
+          )}
+          {project.demo && project.demo !== "#" && (
+            <a
+              href={project.demo}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={(e) => e.stopPropagation()}
+              className="w-[34px] h-[34px] flex items-center justify-center
+                         bg-[rgba(8,13,24,0.85)] border border-[rgba(0,180,255,0.12)]
+                         rounded-lg text-[#e2e8f0] backdrop-blur-sm
+                         hover:border-[#00c8ff] hover:text-[#00c8ff] transition-all duration-200"
+              title="Live Demo / Website"
+            >
+              <ExternalIcon />
+            </a>
+          )}
         </div>
       </div>
 
