@@ -1,16 +1,12 @@
 // ══════════════════════════════════════════
 // Contact Component
-// ── Form terhubung ke backend REST API
-// ── Notifikasi ke Gmail + WhatsApp
+// ── Form terhubung ke FormSubmit.co (Gmail)
+// ── Opsi kirim pesan langsung ke WhatsApp
 // ══════════════════════════════════════════
 
 import { useState, useEffect, useCallback } from 'react'
 import { profile }   from '../data'
 import { useFadeUp } from '../hooks/useFadeUp'
-
-// Kosong = pakai domain yang sama (Vercel production)
-// Set VITE_API_URL=http://localhost:3001 di .env.local untuk dev lokal dengan Express
-const API_BASE = import.meta.env.VITE_API_URL ?? ''
 
 // ── Toast notification ──
 function Toast({ type, message, onClose }) {
@@ -90,21 +86,6 @@ export default function Contact() {
         setToast({ type: 'success', message: 'Pesan berhasil dikirim! Saya akan segera menghubungi kamu.' })
         setFormData({ name: '', email: '', subject: '', message: '' })
         return
-      }
-
-      // 2. Fallback jika backend lokal/Vercel serverless dikonfigurasi
-      if (API_BASE) {
-        const backendRes = await fetch(`${API_BASE}/api/contact`, {
-          method : 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body   : JSON.stringify(formData),
-        })
-        const backendData = await backendRes.json()
-        if (backendRes.ok && backendData.success) {
-          setToast({ type: 'success', message: 'Pesan berhasil dikirim! Saya akan segera menghubungi kamu.' })
-          setFormData({ name: '', email: '', subject: '', message: '' })
-          return
-        }
       }
 
       throw new Error(data.message || 'Gagal mengirim pesan. Silakan coba lagi.')
