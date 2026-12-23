@@ -5,6 +5,11 @@
 
 import juraganTokenImg from "../assets/projects/juragan-token.jpg";
 import wisataMerapiImg from "../assets/projects/wisata-merapi.jpg";
+import absensikuSvg    from "../assets/projects/absensiku.svg";
+import neuralBookSvg   from "../assets/projects/neural-book.svg";
+import getconnectxSvg  from "../assets/projects/getconnectx.svg";
+import malwareMlSvg    from "../assets/projects/malware-ml.svg";
+import rfmAnalyticsSvg from "../assets/projects/rfm-analytics.svg";
 
 export const profile = {
   name: "Wahyu Argo Mulyo",
@@ -76,7 +81,7 @@ export const projects = [
     title: "Absensiku – QR Code Attendance",
     desc: "Sistem presensi perkuliahan berbasis QR Code dinamis & Progressive Web App (PWA) dengan otentikasi role, pelaporan kehadiran, dan backend Laravel 13.",
     tech: ["Laravel 13", "PHP", "Blade", "MySQL", "PWA", "QR Scanner"],
-    image: null,
+    image: absensikuSvg,
     github: "https://github.com/Whyzenn07/Absensiku",
     demo: "https://absensiku-whyzenn07s-projects.vercel.app",
     demoLabel: "Coba Live Demo",
@@ -90,7 +95,7 @@ export const projects = [
     title: "Neural Book Software (SKIPS OCR)",
     desc: "Aplikasi web pemecah PDF buku per bab dengan ekstraksi OCR paralel multi-thread, pemulihan sesi otomatis, serta batch export ke format PDF & Markdown (.zip).",
     tech: ["Python", "FastAPI", "React", "Vite", "OCR", "Docker"],
-    image: null,
+    image: neuralBookSvg,
     github: "https://github.com/Whyzenn07/Neural-Book-Software",
     demo: "https://whyzenn07.github.io/Neural-Book-Software/",
     demoLabel: "Live UI Demo",
@@ -100,13 +105,13 @@ export const projects = [
   {
     id: 5,
     categories: ["fullstack"],
-    label: "Full Stack",
-    title: "Getconnectx Platform",
-    desc: "Platform aplikasi web networking dan kolaborasi modern yang dibangun dengan arsitektur backend Laravel yang skalabel, efisien, dan aman.",
-    tech: ["Laravel", "PHP", "MySQL", "Tailwind CSS"],
-    image: null,
+    label: "Full Stack · Media & Community",
+    title: "Get Connectx — Community & Media Portal",
+    desc: "Portal editorial, forum, dan komunitas online dengan fitur artikel interaktif, grup komunitas (Youzify), dark mode toggle, serta integrasi e-commerce & newsletter.",
+    tech: ["WordPress", "PHP", "Elementor", "WooCommerce", "MySQL"],
+    image: getconnectxSvg,
     github: "",
-    demo: "https://getconnectx.app",
+    demo: "https://getconnectx.com",
     demoLabel: "Kunjungi Website",
     featured: false,
     gradient: "from-[#1a1033] to-[#2e1a4a]",
@@ -118,7 +123,7 @@ export const projects = [
     title: "Malware Detection ML System",
     desc: "Sistem intelijen deteksi dan klasifikasi malware berbasis Machine Learning menggunakan komparasi algoritma Naive Bayes dan Support Vector Machine (SVM).",
     tech: ["Python", "Scikit-Learn", "SVM", "Naive Bayes", "Security"],
-    image: null,
+    image: malwareMlSvg,
     github: "https://github.com/Whyzenn07/Malware-Detection-ML",
     demo: "",
     featured: false,
@@ -131,7 +136,7 @@ export const projects = [
     title: "RFM Customer Segmentation",
     desc: "Analisis segmentasi perilaku pelanggan pada data transaksi e-commerce menggunakan framework Recency, Frequency, & Monetary (RFM) untuk strategi pertumbuhan bisnis.",
     tech: ["Python", "Pandas", "Scikit-Learn", "Jupyter"],
-    image: null,
+    image: rfmAnalyticsSvg,
     github: "https://github.com/Whyzenn07/rfm-customer-segmentation",
     demo: "",
     featured: false,

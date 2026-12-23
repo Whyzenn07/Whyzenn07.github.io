@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" width="640" height="400">
+  <defs>
+    <linearGradient id="rfmBg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#071915"/>
+      <stop offset="100%" stop-color="#0d2b24"/>
+    </linearGradient>
+    <linearGradient id="barCyan" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#10B981"/>
+      <stop offset="100%" stop-color="#00C8FF"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="640" height="400" fill="url(#rfmBg)"/>
+  <circle cx="180" cy="240" r="160" fill="#10B981" opacity="0.12"/>
+  <circle cx="490" cy="140" r="130" fill="#00C8FF" opacity="0.10"/>
+
+  <!-- Left Card: R-F-M Cluster Scatter Plot -->
+  <rect x="40" y="64" width="308" height="296" rx="14" fill="#0F172A" stroke="#1E4037" stroke-width="1.4"/>
+  <text x="58" y="92" font-family="ui-monospace, monospace" font-size="10" font-weight="700" fill="#34D399">RFM CLUSTER ANALYSIS</text>
+  <rect x="58" y="106" width="272" height="202" rx="8" fill="#07121E" stroke="#1E293B" stroke-width="1"/>
+
+  <!-- Plot axes -->
+  <line x1="82" y1="286" x2="314" y2="286" stroke="#334155" stroke-width="1.2"/>
+  <line x1="82" y1="126" x2="82" y2="286" stroke="#334155" stroke-width="1.2"/>
+  <text x="198" y="302" text-anchor="middle" font-family="ui-monospace, monospace" font-size="8" fill="#64748B">Recency Score →</text>
+  <text x="72" y="206" text-anchor="middle" font-family="ui-monospace, monospace" font-size="8" fill="#64748B" transform="rotate(-90 72 206)">Frequency · Monetary</text>
+
+  <!-- Champions cluster (emerald) -->
+  <circle cx="272" cy="158" r="30" fill="#10B981" opacity="0.14"/>
+  <g fill="#34D399">
+    <circle cx="262" cy="150" r="5"/>
+    <circle cx="282" cy="144" r="4.5"/>
+    <circle cx="274" cy="166" r="5.5"/>
+    <circle cx="290" cy="162" r="4"/>
+    <circle cx="256" cy="168" r="4"/>
+  </g>
+  <text x="272" y="198" text-anchor="middle" font-family="system-ui, sans-serif" font-size="7.5" font-weight="700" fill="#34D399">Champions</text>
+
+  <!-- Loyal cluster (cyan) -->
+  <circle cx="192" cy="196" r="28" fill="#00C8FF" opacity="0.12"/>
+  <g fill="#38BDF8">
+    <circle cx="182" cy="188" r="4.5"/>
+    <circle cx="204" cy="186" r="5"/>
+    <circle cx="192" cy="208" r="4.5"/>
+    <circle cx="210" cy="202" r="4"/>
+  </g>
+  <text x="192" y="234" text-anchor="middle" font-family="system-ui, sans-serif" font-size="7.5" font-weight="700" fill="#38BDF8">Loyal</text>
+
+  <!-- At Risk cluster (amber/rose) -->
+  <circle cx="122" cy="244" r="26" fill="#F59E0B" opacity="0.12"/>
+  <g fill="#FBBF24">
+    <circle cx="112" cy="238" r="4"/>
+    <circle cx="128" cy="252" r="4.5"/>
+    <circle cx="136" cy="236" r="4"/>
+    <circle cx="118" cy="256" r="3.5"/>
+  </g>
+  <text x="122" y="278" text-anchor="middle" font-family="system-ui, sans-serif" font-size="7.5" font-weight="700" fill="#FBBF24">At Risk</text>
+
+  <!-- Bottom note -->
+  <text x="58" y="336" font-family="ui-monospace, monospace" font-size="8.5" fill="#94A3B8">Recency · Frequency · Monetary</text>
+
+  <!-- Right Card: Segment Breakdown Bars -->
+  <rect x="364" y="64" width="236" height="296" rx="14" fill="#0F172A" stroke="#1E4037" stroke-width="1.4"/>
+  <text x="382" y="92" font-family="ui-monospace, monospace" font-size="10" font-weight="700" fill="#00C8FF">CUSTOMER SEGMENTS</text>
+
+  <!-- Segment 1 -->
+  <text x="382" y="128" font-family="system-ui, sans-serif" font-size="10" font-weight="700" fill="#E2E8F0">Champions</text>
+  <text x="582" y="128" text-anchor="end" font-family="ui-monospace, monospace" font-size="9" fill="#34D399">High RFM</text>
+  <rect x="382" y="136" width="200" height="10" rx="5" fill="#1E293B"/>
+  <rect x="382" y="136" width="174" height="10" rx="5" fill="url(#barCyan)"/>
+
+  <!-- Segment 2 -->
+  <text x="382" y="176" font-family="system-ui, sans-serif" font-size="10" font-weight="700" fill="#E2E8F0">Loyal Customers</text>
+  <text x="582" y="176" text-anchor="end" font-family="ui-monospace, monospace" font-size="9" fill="#38BDF8">Repeat</text>
+  <rect x="382" y="184" width="200" height="10" rx="5" fill="#1E293B"/>
+  <rect x="382" y="184" width="140" height="10" rx="5" fill="#38BDF8"/>
+
+  <!-- Segment 3 -->
+  <text x="382" y="224" font-family="system-ui, sans-serif" font-size="10" font-weight="700" fill="#E2E8F0">Potential Loyalists</text>
+  <text x="582" y="224" text-anchor="end" font-family="ui-monospace, monospace" font-size="9" fill="#818CF8">Growth</text>
+  <rect x="382" y="232" width="200" height="10" rx="5" fill="#1E293B"/>
+  <rect x="382" y="232" width="108" height="10" rx="5" fill="#818CF8"/>
+
+  <!-- Segment 4 -->
+  <text x="382" y="272" font-family="system-ui, sans-serif" font-size="10" font-weight="700" fill="#E2E8F0">At Risk / Churn</text>
+  <text x="582" y="272" text-anchor="end" font-family="ui-monospace, monospace" font-size="9" fill="#FBBF24">Retain</text>
+  <rect x="382" y="280" width="200" height="10" rx="5" fill="#1E293B"/>
+  <rect x="382" y="280" width="76" height="10" rx="5" fill="#FBBF24"/>
+
+  <!-- Tech footer pill -->
+  <rect x="382" y="314" width="200" height="26" rx="6" fill="#07121E" stroke="#1E4037" stroke-width="1"/>
+  <text x="482" y="330" text-anchor="middle" font-family="ui-monospace, monospace" font-size="8.5" fill="#34D399">Python · Pandas · Jupyter</text>
+</svg>
