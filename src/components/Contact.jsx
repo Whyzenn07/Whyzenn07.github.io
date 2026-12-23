@@ -249,23 +249,27 @@ export default function Contact() {
           >
             <div className="contact-form-row">
               <div>
-                <label className="block text-[0.82rem] font-bold text-[#64748b]
+                <label htmlFor="contact-name" className="block text-[0.82rem] font-bold text-[#64748b]
                                   uppercase tracking-[0.06em] mb-2">
                   Nama <span className="text-red-400">*</span>
                 </label>
                 <input
+                  id="contact-name"
                   type="text" name="name" placeholder="Nama kamu"
+                  autoComplete="name"
                   value={formData.name} onChange={handleChange}
                   required maxLength={100}
                   className="form-input" />
               </div>
               <div>
-                <label className="block text-[0.82rem] font-bold text-[#64748b]
+                <label htmlFor="contact-email" className="block text-[0.82rem] font-bold text-[#64748b]
                                   uppercase tracking-[0.06em] mb-2">
                   Email <span className="text-red-400">*</span>
                 </label>
                 <input
+                  id="contact-email"
                   type="email" name="email" placeholder="email@example.com"
+                  autoComplete="email"
                   value={formData.email} onChange={handleChange}
                   required maxLength={200}
                   className="form-input" />
@@ -273,11 +277,12 @@ export default function Contact() {
             </div>
 
             <div className="mb-5">
-              <label className="block text-[0.82rem] font-bold text-[#64748b]
+              <label htmlFor="contact-subject" className="block text-[0.82rem] font-bold text-[#64748b]
                                 uppercase tracking-[0.06em] mb-2">
                 Subjek <span className="text-red-400">*</span>
               </label>
               <input
+                id="contact-subject"
                 type="text" name="subject" placeholder="Freelance / Kolaborasi / dll."
                 value={formData.subject} onChange={handleChange}
                 required maxLength={200}
@@ -285,7 +290,7 @@ export default function Contact() {
             </div>
 
             <div className="mb-6">
-              <label className="flex justify-between text-[0.82rem] font-bold text-[#64748b]
+              <label htmlFor="contact-message" className="flex justify-between text-[0.82rem] font-bold text-[#64748b]
                                 uppercase tracking-[0.06em] mb-2">
                 <span>Pesan <span className="text-red-400">*</span></span>
                 <span className={`font-mono text-[0.72rem] ${
@@ -295,6 +300,7 @@ export default function Contact() {
                 </span>
               </label>
               <textarea
+                id="contact-message"
                 name="message" rows={5} placeholder="Ceritakan proyekmu..."
                 value={formData.message} onChange={handleChange}
                 required maxLength={5000}
