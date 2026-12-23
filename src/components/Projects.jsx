@@ -16,6 +16,7 @@ const FILTERS = [
   { key: "all",       label: "All" },
   { key: "live",      label: "Live Demo" },
   { key: "fullstack", label: "Full Stack" },
+  { key: "frontend",  label: "Frontend" },
   { key: "ai-data",   label: "AI & Data" },
 ];
 

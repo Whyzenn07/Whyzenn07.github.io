@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" width="640" height="400">
+  <defs>
+    <linearGradient id="bvBg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0b1024"/>
+      <stop offset="100%" stop-color="#1a183b"/>
+    </linearGradient>
+    <linearGradient id="bvCard" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#6C63FF"/>
+      <stop offset="100%" stop-color="#574FD6"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Outer dark-blue matte -->
+  <rect width="640" height="400" fill="url(#bvBg)"/>
+  <circle cx="470" cy="220" r="160" fill="#6C63FF" opacity="0.14"/>
+
+  <!-- Browser Window (dark mode of Budget Visualizer) -->
+  <rect x="40" y="54" width="560" height="314" rx="14" fill="#0F0F1A" stroke="#2D2D44" stroke-width="1.5"/>
+
+  <!-- Window chrome -->
+  <path d="M40 68a14 14 0 0 1 14-14h532a14 14 0 0 1 14 14v18H40V68z" fill="#1A1A2E"/>
+  <circle cx="60" cy="70" r="4" fill="#EF4444"/>
+  <circle cx="74" cy="70" r="4" fill="#F59E0B"/>
+  <circle cx="88" cy="70" r="4" fill="#22C55E"/>
+  <rect x="116" y="61" width="318" height="18" rx="6" fill="#0F0F1A"/>
+  <text x="128" y="73" font-family="ui-monospace, monospace" font-size="8.6" fill="#9CA3AF">whyzenn07.github.io/CodingCamp-30Mar26-WahyuArgoMulyo</text>
+
+  <!-- Header & Balance Card -->
+  <text x="64" y="114" font-family="system-ui, sans-serif" font-size="15" font-weight="800" fill="#F1F1F1">Budget Visualizer</text>
+  <!-- Theme toggle pill -->
+  <rect x="526" y="98" width="52" height="22" rx="11" fill="#1A1A2E" stroke="#2D2D44" stroke-width="1"/>
+  <circle cx="566" cy="109" r="7" fill="#6C63FF"/>
+  <text x="536" y="112" font-family="ui-monospace, monospace" font-size="7" font-weight="700" fill="#9CA3AF">DARK</text>
+
+  <!-- Total Balance Card -->
+  <rect x="64" y="128" width="234" height="72" rx="12" fill="url(#bvCard)"/>
+  <text x="82" y="152" font-family="system-ui, sans-serif" font-size="9.5" font-weight="600" fill="#E0DEFF">Total Spending</text>
+  <text x="82" y="182" font-family="ui-monospace, monospace" font-size="20" font-weight="800" fill="#FFFFFF">Rp 1.450.000</text>
+
+  <!-- Left Bottom: Transactions List -->
+  <rect x="64" y="212" width="234" height="136" rx="12" fill="#1A1A2E" stroke="#2D2D44" stroke-width="1"/>
+  <text x="80" y="234" font-family="system-ui, sans-serif" font-size="10.5" font-weight="700" fill="#F1F1F1">Recent Transactions</text>
+
+  <!-- Tx 1: Food -->
+  <rect x="78" y="244" width="206" height="28" rx="7" fill="#0F0F1A"/>
+  <circle cx="92" cy="258" r="5" fill="#FF6B6B"/>
+  <text x="104" y="261" font-family="system-ui, sans-serif" font-size="9" font-weight="600" fill="#F1F1F1">Lunch &amp; Coffee</text>
+  <text x="274" y="261" text-anchor="end" font-family="ui-monospace, monospace" font-size="8.5" font-weight="700" fill="#FF6B6B">Rp 55.000</text>
+
+  <!-- Tx 2: Transport -->
+  <rect x="78" y="278" width="206" height="28" rx="7" fill="#0F0F1A"/>
+  <circle cx="92" cy="292" r="5" fill="#4ECDC4"/>
+  <text x="104" y="295" font-family="system-ui, sans-serif" font-size="9" font-weight="600" fill="#F1F1F1">Grab Commute</text>
+  <text x="274" y="295" text-anchor="end" font-family="ui-monospace, monospace" font-size="8.5" font-weight="700" fill="#4ECDC4">Rp 32.000</text>
+
+  <!-- Tx 3: Fun -->
+  <rect x="78" y="312" width="206" height="28" rx="7" fill="#0F0F1A"/>
+  <circle cx="92" cy="326" r="5" fill="#FFE66D"/>
+  <text x="104" y="329" font-family="system-ui, sans-serif" font-size="9" font-weight="600" fill="#F1F1F1">Weekend Movie</text>
+  <text x="274" y="329" text-anchor="end" font-family="ui-monospace, monospace" font-size="8.5" font-weight="700" fill="#FFE66D">Rp 65.000</text>
+
+  <!-- Right Panel: Doughnut Chart.js Visualization -->
+  <rect x="314" y="128" width="264" height="220" rx="12" fill="#1A1A2E" stroke="#2D2D44" stroke-width="1"/>
+  <text x="332" y="152" font-family="system-ui, sans-serif" font-size="10.5" font-weight="700" fill="#F1F1F1">Spending by Category</text>
+  <text x="562" y="152" text-anchor="end" font-family="ui-monospace, monospace" font-size="8" fill="#A29BFE">Chart.js</text>
+
+  <!-- Doughnut Ring (r=52, circumference ≈ 326.7) -->
+  <g transform="translate(446,222) rotate(-90)">
+    <circle r="50" fill="none" stroke="#0F0F1A" stroke-width="20"/>
+    <!-- Food 40% (125.7) -->
+    <circle r="50" fill="none" stroke="#FF6B6B" stroke-width="20" stroke-dasharray="125 314" stroke-dashoffset="0"/>
+    <!-- Transport 25% (78.5) -->
+    <circle r="50" fill="none" stroke="#4ECDC4" stroke-width="20" stroke-dasharray="78 314" stroke-dashoffset="-125"/>
+    <!-- Fun 20% (62.8) -->
+    <circle r="50" fill="none" stroke="#FFE66D" stroke-width="20" stroke-dasharray="62 314" stroke-dashoffset="-203"/>
+    <!-- Custom 15% (47.1) -->
+    <circle r="50" fill="none" stroke="#A29BFE" stroke-width="20" stroke-dasharray="49 314" stroke-dashoffset="-265"/>
+  </g>
+  <text x="446" y="220" text-anchor="middle" font-family="ui-monospace, monospace" font-size="11" font-weight="800" fill="#FFFFFF">4 Cat</text>
+  <text x="446" y="233" text-anchor="middle" font-family="system-ui, sans-serif" font-size="8" fill="#9CA3AF">Real-Time</text>
+
+  <!-- Legend 2x2 -->
+  <rect x="334" y="294" width="10" height="10" rx="3" fill="#FF6B6B"/>
+  <text x="350" y="302" font-family="system-ui, sans-serif" font-size="9" fill="#E5E7EB">Food · 40%</text>
+
+  <rect x="462" y="294" width="10" height="10" rx="3" fill="#4ECDC4"/>
+  <text x="478" y="302" font-family="system-ui, sans-serif" font-size="9" fill="#E5E7EB">Transport · 25%</text>
+
+  <rect x="334" y="316" width="10" height="10" rx="3" fill="#FFE66D"/>
+  <text x="350" y="324" font-family="system-ui, sans-serif" font-size="9" fill="#E5E7EB">Fun · 20%</text>
+
+  <rect x="462" y="316" width="10" height="10" rx="3" fill="#A29BFE"/>
+  <text x="478" y="324" font-family="system-ui, sans-serif" font-size="9" fill="#E5E7EB">Custom · 15%</text>
+</svg>

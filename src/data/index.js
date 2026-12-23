@@ -8,8 +8,10 @@ import wisataMerapiImg from "../assets/projects/wisata-merapi.jpg";
 import absensikuSvg    from "../assets/projects/absensiku.svg";
 import neuralBookSvg   from "../assets/projects/neural-book.svg";
 import getconnectxSvg  from "../assets/projects/getconnectx.svg";
-import malwareMlSvg    from "../assets/projects/malware-ml.svg";
-import rfmAnalyticsSvg from "../assets/projects/rfm-analytics.svg";
+import malwareMlSvg        from "../assets/projects/malware-ml.svg";
+import rfmAnalyticsSvg     from "../assets/projects/rfm-analytics.svg";
+import cosanKopiSvg        from "../assets/projects/cosan-kopi.svg";
+import budgetVisualizerSvg from "../assets/projects/budget-visualizer.svg";
 
 export const profile = {
   name: "Wahyu Argo Mulyo",
@@ -41,8 +43,8 @@ export const profile = {
 
 export const stats = [
   { icon: "code",   value: 1, suffix: "+", label: "Year Experience" },
-  { icon: "rocket", value: 7, suffix: "",  label: "Verified Projects" },
-  { icon: "globe",  value: 5, suffix: "",  label: "Live Demos Ready" },
+  { icon: "rocket", value: 9, suffix: "",  label: "Verified Projects" },
+  { icon: "globe",  value: 7, suffix: "",  label: "Live Demos Ready" },
 ];
 
 export const projects = [
@@ -141,6 +143,34 @@ export const projects = [
     demo: "",
     featured: false,
     gradient: "from-[#0d2c1e] to-[#1a4a32]",
+  },
+  {
+    id: 8,
+    categories: ["frontend"],
+    label: "Frontend · Brand & E-Menu",
+    title: "COSAN — Coffee Sanctuary Yogyakarta",
+    desc: "Website resmi konsep coffee sanctuary & ruang WFC Yogyakarta dengan katalog menu interaktif, keranjang pesanan (Cart Drawer), informasi 5 outlet, galeri, serta reservasi.",
+    tech: ["Next.js", "React", "TypeScript", "CSS"],
+    image: cosanKopiSvg,
+    github: "",
+    demo: "https://cosan-kopi-jogja-web.vercel.app",
+    demoLabel: "Coba Live Demo",
+    featured: false,
+    gradient: "from-[#0a1c2a] to-[#004b75]",
+  },
+  {
+    id: 9,
+    categories: ["frontend"],
+    label: "Frontend · Interactive App",
+    title: "Expense & Budget Visualizer",
+    desc: "Aplikasi pencatat pengeluaran harian interaktif dengan visualisasi grafik kategori real-time (Chart.js), batas pengeluaran (spending limit), sortir transaksi, serta dark/light mode.",
+    tech: ["JavaScript", "HTML & CSS", "Chart.js", "LocalStorage"],
+    image: budgetVisualizerSvg,
+    github: "https://github.com/Whyzenn07/CodingCamp-30Mar26-WahyuArgoMulyo",
+    demo: "https://whyzenn07.github.io/CodingCamp-30Mar26-WahyuArgoMulyo/",
+    demoLabel: "Coba Live Demo",
+    featured: false,
+    gradient: "from-[#14142b] to-[#28245c]",
   },
 ];
 
