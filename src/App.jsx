@@ -56,7 +56,7 @@ function BackToTop() {
 
 export default function App() {
   return (
-    <div className="min-h-screen" style={{ background: "#080d18" }}>
+    <div className="min-h-screen" style={{ background: "#111110" }}>
       <ScrollProgress />
       <Navbar />
       <main>

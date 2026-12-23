@@ -32,15 +32,14 @@ export const profile = {
 };
 
 export const stats = [
-  { icon: "code", value: 1, suffix: "+", label: "Year Experience" },
-  { icon: "rocket", value: 15, suffix: "+", label: "Projects Done" },
-  { icon: "users", value: 10, suffix: "+", label: "Happy Clients" },
+  { value: 1, suffix: "+", label: "Tahun pengalaman" },
+  { value: 6, suffix: "", label: "Proyek ditampilkan" },
+  { value: 4, suffix: "", label: "Live demo bisa dicoba" },
 ];
 
 export const projects = [
   {
     id: 1,
-    emoji: "🌋",
     categories: ["fullstack"],
     label: "Client Project · Full Stack",
     title: "Wisata Merapi – Lava Tour Jeep",
@@ -54,7 +53,6 @@ export const projects = [
   },
   {
     id: 2,
-    emoji: "📱",
     categories: ["fullstack"],
     label: "Full Stack · PWA",
     title: "Absensiku – QR Code Attendance",
@@ -68,7 +66,6 @@ export const projects = [
   },
   {
     id: 3,
-    emoji: "📚",
     categories: ["fullstack", "ai-data"],
     label: "Full Stack · AI / OCR",
     title: "Neural Book Software (SKIPS OCR)",
@@ -82,7 +79,6 @@ export const projects = [
   },
   {
     id: 4,
-    emoji: "🌐",
     categories: ["fullstack"],
     label: "Full Stack",
     title: "Getconnectx Platform",
@@ -96,7 +92,6 @@ export const projects = [
   },
   {
     id: 5,
-    emoji: "🛡️",
     categories: ["ai-data"],
     label: "Machine Learning",
     title: "Malware Detection ML System",
@@ -109,7 +104,6 @@ export const projects = [
   },
   {
     id: 6,
-    emoji: "📊",
     categories: ["ai-data"],
     label: "Data Analytics",
     title: "RFM Customer Segmentation",
@@ -134,18 +128,10 @@ export const skills = {
     { name: "Git & GitHub", level: 80 },
   ],
   icons: [
-    { icon: "⚛️", name: "React" },
-    { icon: "▲", name: "Next.js" },
-    { icon: "🔷", name: "TypeScript" },
-    { icon: "🟨", name: "JavaScript" },
-    { icon: "🔺", name: "Laravel" },
-    { icon: "🟩", name: "Node.js" },
-    { icon: "🐍", name: "Python" },
-    { icon: "🗄️", name: "MySQL" },
-    { icon: "🐘", name: "PostgreSQL" },
-    { icon: "💨", name: "Tailwind" },
-    { icon: "🐳", name: "Docker" },
-    { icon: "🐱", name: "Git" },
+    { name: "React" }, { name: "Next.js" }, { name: "TypeScript" }, { name: "JavaScript" },
+    { name: "Laravel" }, { name: "PHP" }, { name: "Node.js" }, { name: "Python" },
+    { name: "FastAPI" }, { name: "MySQL" }, { name: "PostgreSQL" }, { name: "Supabase" },
+    { name: "Tailwind CSS" }, { name: "Docker" }, { name: "Git" }, { name: "Vite" },
   ],
 };
 

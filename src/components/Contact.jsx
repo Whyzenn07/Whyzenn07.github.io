@@ -34,7 +34,7 @@ function Toast({ type, message, onClose }) {
         color       : isError ? '#ef4444' : '#22c55e',
       }}
     >
-      <span style={{ fontSize: '1.1rem' }}>{isError ? '❌' : '✅'}</span>
+      <span style={{ fontSize: '1.1rem' }}>{isError ? '!' : '✓'}</span>
       {message}
     </div>
   )
@@ -125,30 +125,27 @@ export default function Contact() {
   return (
     <section
       id="contact"
-      className="relative z-[1] border-t border-[rgba(0,180,255,0.12)] section-pad"
-      style={{ background: '#0d1426' }}
+      className="relative z-[1] border-t border-[rgba(255,244,220,0.12)] section-pad"
+      style={{ background: '#161614' }}
     >
       <Toast type={toast.type} message={toast.message} onClose={clearToast} />
 
       {/* Header */}
-      <div ref={heading.ref} className={`fade-up ${heading.visible ? 'visible' : ''} text-center mb-[60px]`}>
-        <span className="font-mono text-[0.82rem] text-[#00c8ff] tracking-[0.08em] block mb-[10px]">
-          // get in touch
-        </span>
-        <h2 className="text-[clamp(2rem,4vw,2.8rem)] font-extrabold text-white tracking-[-1px] mb-[14px]">
-          Let's Work <span className="text-grad">Together</span>
+      <div ref={heading.ref} className={`fade-up ${heading.visible ? 'visible' : ''} max-w-[1100px] mx-auto mb-12`}>
+        <h2 className="text-[clamp(1.9rem,4vw,2.6rem)] font-extrabold text-[#ebe8df] tracking-[-0.02em] mb-3">
+          Ayo ngobrol soal proyekmu
         </h2>
-        <p className="text-[#64748b] text-[1rem] max-w-[500px] mx-auto leading-[1.7]">
+        <p className="text-[#8d8a80] text-[1rem] max-w-[560px] leading-[1.7]">
           Punya proyek keren? Saya siap membantu mewujudkannya!
         </p>
       </div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-[60px] max-w-[1000px] mx-auto items-start">
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-[60px] max-w-[1100px] mx-auto items-start">
 
         {/* Info Kolom */}
         <div ref={info.ref} className={`fade-up ${info.visible ? 'visible' : ''}`}>
-          <h3 className="text-[1.5rem] font-extrabold text-white mb-[14px]">Hubungi Saya</h3>
-          <p className="text-[#64748b] text-[0.95rem] leading-[1.8] mb-8">
+          <h3 className="text-[1.5rem] font-extrabold text-[#ebe8df] mb-[14px]">Hubungi saya</h3>
+          <p className="text-[#8d8a80] text-[0.95rem] leading-[1.8] mb-8">
             Saya terbuka untuk peluang freelance, kolaborasi proyek, maupun full-time.
             Jangan ragu untuk menghubungi saya!
           </p>
@@ -175,25 +172,25 @@ export default function Contact() {
           ].map(item => (
             <div key={item.label} className="flex items-center gap-[14px] mb-5 group">
               <div className="w-11 h-11 flex-shrink-0 flex items-center justify-center
-                              bg-[rgba(0,200,255,0.08)] border border-[rgba(0,200,255,0.15)]
-                              rounded-[12px] text-[#00c8ff]
-                              group-hover:bg-[rgba(0,200,255,0.15)]
-                              group-hover:border-[rgba(0,200,255,0.35)]
+                              bg-[rgba(226,166,74,0.08)] border border-[rgba(226,166,74,0.15)]
+                              rounded-[12px] text-[#e2a64a]
+                              group-hover:bg-[rgba(226,166,74,0.15)]
+                              group-hover:border-[rgba(226,166,74,0.35)]
                               transition-all duration-200">
                 {item.icon}
               </div>
               <div>
-                <div className="text-[0.72rem] text-[#64748b] font-bold uppercase tracking-[0.06em]">
+                <div className="text-[0.72rem] text-[#8d8a80] font-bold uppercase tracking-[0.06em]">
                   {item.label}
                 </div>
                 {item.href
                   ? <a href={item.href} target={item.href.startsWith('http') ? '_blank' : undefined}
                        rel="noreferrer"
-                       className="text-[0.92rem] font-semibold text-[#e2e8f0]
-                                  hover:text-[#00c8ff] transition-colors duration-200">
+                       className="text-[0.92rem] font-semibold text-[#ebe8df]
+                                  hover:text-[#e2a64a] transition-colors duration-200">
                       {item.val}
                     </a>
-                  : <div className="text-[0.92rem] font-semibold text-[#e2e8f0]">{item.val}</div>
+                  : <div className="text-[0.92rem] font-semibold text-[#ebe8df]">{item.val}</div>
                 }
               </div>
             </div>
@@ -208,34 +205,31 @@ export default function Contact() {
             ].map(s => (
               <a key={s.title} href={s.href} target="_blank" rel="noreferrer" title={s.title}
                  className="w-11 h-11 flex items-center justify-center rounded-xl
-                            border-[1.5px] border-[rgba(0,180,255,0.12)] text-[#64748b]
-                            hover:border-[#00c8ff] hover:text-[#00c8ff] hover:-translate-y-[3px]
-                            hover:shadow-[0_6px_20px_rgba(0,200,255,0.2)]
-                            transition-all duration-200">
+                            border-[1.5px] border-[rgba(255,244,220,0.12)] text-[#8d8a80]
+                            hover:border-[#e2a64a] hover:text-[#e2a64a] transition-all duration-200">
                 {s.icon}
               </a>
             ))}
           </div>
 
           {/* Open to Work card */}
-          <div className="mt-8 p-5 bg-[#111827] border border-[rgba(34,197,94,0.2)]
-                          rounded-[16px] flex items-center gap-3">
-            <div className="badge-dot flex-shrink-0" />
+          <div className="mt-8 p-5 bg-[#1a1a18] border border-[rgba(34,197,94,0.2)]
+                          rounded-[10px] flex items-center gap-3">
+            <span className="w-2 h-2 rounded-full bg-[#22c55e] flex-shrink-0" />
             <div>
-              <div className="text-[0.85rem] font-bold text-[#22c55e]">Open to Work</div>
-              <div className="text-[0.78rem] text-[#64748b]">
-                Tersedia untuk freelance & full-time — respons dalam 24 jam
+              <div className="text-[0.85rem] font-bold text-[#22c55e]">Terbuka untuk kerja</div>
+              <div className="text-[0.78rem] text-[#8d8a80]">
+                Freelance, kolaborasi proyek, maupun full-time.
               </div>
             </div>
           </div>
 
           {/* Notifikasi info */}
-          <div className="mt-4 p-4 bg-[#111827] border border-[rgba(0,180,255,0.12)]
-                          rounded-[14px] flex items-start gap-3">
-            <span className="text-[1.1rem] flex-shrink-0 mt-[1px]">⚡</span>
-            <p className="text-[0.78rem] text-[#64748b] leading-[1.6]">
+          <div className="mt-4 p-4 bg-[#1a1a18] border border-[rgba(255,244,220,0.12)]
+                          rounded-[10px] flex items-start gap-3">
+            <p className="text-[0.78rem] text-[#8d8a80] leading-[1.6]">
               Form akan mengirim pesan otomatis ke{' '}
-              <span className="text-[#00c8ff] font-semibold">Gmail</span> saya, atau klik tombol{' '}
+              <span className="text-[#e2a64a] font-semibold">Gmail</span> saya, atau klik tombol{' '}
               <span className="text-[#22c55e] font-semibold">Chat WhatsApp</span> untuk langsung terhubung ke WhatsApp.
             </p>
           </div>
@@ -245,11 +239,11 @@ export default function Contact() {
         <div ref={form.ref} className={`fade-up delay-1 ${form.visible ? 'visible' : ''}`}>
           <form
             onSubmit={handleSubmit}
-            className="bg-[#111827] border border-[rgba(0,180,255,0.12)] rounded-[24px] p-9"
+            className="bg-[#1a1a18] border border-[rgba(255,244,220,0.12)] rounded-[12px] p-9"
           >
             <div className="contact-form-row">
               <div>
-                <label htmlFor="contact-name" className="block text-[0.82rem] font-bold text-[#64748b]
+                <label htmlFor="contact-name" className="block text-[0.82rem] font-bold text-[#8d8a80]
                                   uppercase tracking-[0.06em] mb-2">
                   Nama <span className="text-red-400">*</span>
                 </label>
@@ -262,7 +256,7 @@ export default function Contact() {
                   className="form-input" />
               </div>
               <div>
-                <label htmlFor="contact-email" className="block text-[0.82rem] font-bold text-[#64748b]
+                <label htmlFor="contact-email" className="block text-[0.82rem] font-bold text-[#8d8a80]
                                   uppercase tracking-[0.06em] mb-2">
                   Email <span className="text-red-400">*</span>
                 </label>
@@ -277,7 +271,7 @@ export default function Contact() {
             </div>
 
             <div className="mb-5">
-              <label htmlFor="contact-subject" className="block text-[0.82rem] font-bold text-[#64748b]
+              <label htmlFor="contact-subject" className="block text-[0.82rem] font-bold text-[#8d8a80]
                                 uppercase tracking-[0.06em] mb-2">
                 Subjek <span className="text-red-400">*</span>
               </label>
@@ -290,11 +284,11 @@ export default function Contact() {
             </div>
 
             <div className="mb-6">
-              <label htmlFor="contact-message" className="flex justify-between text-[0.82rem] font-bold text-[#64748b]
+              <label htmlFor="contact-message" className="flex justify-between text-[0.82rem] font-bold text-[#8d8a80]
                                 uppercase tracking-[0.06em] mb-2">
                 <span>Pesan <span className="text-red-400">*</span></span>
                 <span className={`font-mono text-[0.72rem] ${
-                  formData.message.length > 4500 ? 'text-red-400' : 'text-[#475569]'
+                  formData.message.length > 4500 ? 'text-red-400' : 'text-[#6f6d64]'
                 }`}>
                   {formData.message.length}/5000
                 </span>
@@ -312,9 +306,8 @@ export default function Contact() {
                 type="submit"
                 disabled={sending}
                 className="flex-1 inline-flex items-center justify-center gap-2
-                           font-bold text-[0.95rem] py-[14px] px-6 rounded-[14px]
-                           bg-gradient-to-br from-[#00c8ff] to-[#3b82f6] text-[#080d18]
-                           hover:-translate-y-0.5 hover:shadow-[0_8px_30px_rgba(0,200,255,0.3)]
+                           font-bold text-[0.95rem] min-h-[48px] px-6 rounded-[10px]
+                           bg-[#e2a64a] text-[#111110]
                            transition-all duration-200
                            disabled:opacity-70 disabled:cursor-not-allowed disabled:translate-y-0
                            disabled:shadow-none cursor-pointer"
@@ -336,11 +329,9 @@ export default function Contact() {
                 type="button"
                 onClick={handleWhatsAppDirect}
                 className="inline-flex items-center justify-center gap-2
-                           font-bold text-[0.95rem] py-[14px] px-6 rounded-[14px]
+                           font-bold text-[0.95rem] min-h-[48px] px-6 rounded-[10px]
                            bg-[#1a2e22] text-[#22c55e] border border-[rgba(34,197,94,0.35)]
-                           hover:bg-[#22c55e] hover:text-[#080d18] hover:-translate-y-0.5
-                           hover:shadow-[0_8px_25px_rgba(34,197,94,0.25)]
-                           transition-all duration-200 cursor-pointer"
+                           hover:bg-[#22c55e] hover:text-[#111110] transition-all duration-200 cursor-pointer"
                 title="Kirim pesan langsung ke WhatsApp"
               >
                 <WhatsAppIcon />
@@ -348,10 +339,10 @@ export default function Contact() {
               </button>
             </div>
 
-            <p className="text-center text-[0.74rem] text-[#475569] mt-4">
+            <p className="text-center text-[0.74rem] text-[#6f6d64] mt-4">
               Atau email langsung ke{' '}
               <a href={`mailto:${profile.email}`}
-                 className="text-[#00c8ff] hover:underline transition-colors duration-200">
+                 className="text-[#e2a64a] hover:underline transition-colors duration-200">
                 {profile.email}
               </a>
             </p>

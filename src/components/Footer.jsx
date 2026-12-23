@@ -16,12 +16,12 @@ export default function Footer() {
 
   return (
     <footer
-      className="relative z-[1] border-t border-[rgba(0,180,255,0.12)]"
-      style={{ background: "#080d18", padding: "60px 60px 28px" }}
+      className="relative z-[1] border-t border-[rgba(255,244,220,0.12)]"
+      style={{ background: "#111110", padding: "56px clamp(16px, 5vw, 60px) 28px" }}
     >
       <div
         className="grid grid-cols-1 md:grid-cols-[1.8fr_1fr_1fr] gap-[60px] pb-10
-                      border-b border-[rgba(0,180,255,0.12)] mb-7 max-w-[1200px] mx-auto"
+                      border-b border-[rgba(255,244,220,0.12)] mb-7 max-w-[1200px] mx-auto"
       >
         {/* Brand */}
         <div
@@ -30,11 +30,11 @@ export default function Footer() {
         >
           <button
             onClick={() => scrollTo("home")}
-            className="font-mono text-xl font-bold text-grad hover:opacity-80 transition-opacity duration-200"
+            className="font-mono text-xl font-bold text-[#e2a64a] hover:opacity-80 transition-opacity duration-150"
           >
             &lt;Dev /&gt;
           </button>
-          <p className="text-[#64748b] text-[0.88rem] leading-[1.7] mt-[14px] max-w-[280px]">
+          <p className="text-[#8d8a80] text-[0.88rem] leading-[1.7] mt-[14px] max-w-[280px]">
             Building digital experiences dengan passion dan precision. Mari
             ciptakan sesuatu yang luar biasa bersama!
           </p>
@@ -66,10 +66,8 @@ export default function Footer() {
                 rel="noreferrer"
                 title={s.title}
                 className="w-10 h-10 flex items-center justify-center rounded-xl
-                           border-[1.5px] border-[rgba(0,180,255,0.12)] text-[#64748b]
-                           hover:border-[#00c8ff] hover:text-[#00c8ff] hover:-translate-y-[3px]
-                           hover:shadow-[0_6px_20px_rgba(0,200,255,0.15)]
-                           transition-all duration-200"
+                           border-[1.5px] border-[rgba(255,244,220,0.12)] text-[#8d8a80]
+                           hover:border-[#e2a64a] hover:text-[#e2a64a] transition-all duration-200"
               >
                 {s.icon}
               </a>
@@ -77,23 +75,23 @@ export default function Footer() {
           </div>
         </div>
 
-        {/* Quick Links */}
+        {/* Navigasi */}
         <div
           ref={links.ref}
           className={`fade-up delay-1 ${links.visible ? "visible" : ""}`}
         >
-          <h5 className="font-bold text-[0.9rem] mb-[18px] text-[#e2e8f0]">
-            Quick Links
+          <h5 className="font-bold text-[0.9rem] mb-[18px] text-[#ebe8df]">
+            Navigasi
           </h5>
           <ul className="list-none space-y-[10px]">
             {navLinks.map((link) => (
               <li key={link.href}>
                 <button
                   onClick={() => scrollTo(link.href)}
-                  className="text-[#64748b] text-[0.88rem] hover:text-[#00c8ff]
+                  className="text-[#8d8a80] text-[0.88rem] hover:text-[#e2a64a]
                              hover:translate-x-1 transition-all duration-200 flex items-center gap-1"
                 >
-                  <span className="text-[#00c8ff] opacity-0 hover-show">›</span>
+                  <span className="text-[#e2a64a] opacity-0 hover-show">›</span>
                   {link.label}
                 </button>
               </li>
@@ -106,14 +104,14 @@ export default function Footer() {
           ref={social.ref}
           className={`fade-up delay-2 ${social.visible ? "visible" : ""}`}
         >
-          <h5 className="font-bold text-[0.9rem] mb-[18px] text-[#e2e8f0]">
-            Get In Touch
+          <h5 className="font-bold text-[0.9rem] mb-[18px] text-[#ebe8df]">
+            Kontak
           </h5>
           <div className="space-y-[12px]">
             <a
               href={`mailto:${profile.email}`}
-              className="flex items-center gap-2 text-[#64748b] text-[0.85rem]
-                         hover:text-[#00c8ff] transition-colors duration-200"
+              className="flex items-center gap-2 text-[#8d8a80] text-[0.85rem]
+                         hover:text-[#e2a64a] transition-colors duration-200"
             >
               <EmailIcon />
               {profile.email}
@@ -122,16 +120,16 @@ export default function Footer() {
               href={profile.locationMapUrl}
               target="_blank"
               rel="noreferrer"
-              className="flex items-center gap-2 text-[#64748b] text-[0.85rem]
-                         hover:text-[#00c8ff] transition-colors duration-200"
+              className="flex items-center gap-2 text-[#8d8a80] text-[0.85rem]
+                         hover:text-[#e2a64a] transition-colors duration-200"
             >
               <LocationSm />
               {profile.location}
             </a>
             <div className="flex items-center gap-2 mt-2">
-              <div className="badge-dot" />
+              <span className="w-2 h-2 rounded-full bg-[#22c55e]" />
               <span className="text-[0.8rem] text-[#22c55e] font-semibold">
-                Open to Work
+                Terbuka untuk kerja
               </span>
             </div>
           </div>
@@ -141,10 +139,10 @@ export default function Footer() {
       {/* Bottom */}
       <div
         className="flex flex-col md:flex-row justify-between items-center
-                      text-[#64748b] text-[0.8rem] max-w-[1200px] mx-auto gap-2"
+                      text-[#8d8a80] text-[0.8rem] max-w-[1200px] mx-auto gap-2"
       >
         <span>© 2026 {profile.name}. All rights reserved.</span>
-        <span>Made with ❤️ using React + Vite + Tailwind CSS</span>
+        <span>Dibuat dengan React, Vite, dan Tailwind CSS</span>
       </div>
     </footer>
   );
