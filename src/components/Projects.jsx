@@ -1,4 +1,10 @@
-// Projects — kartu datar, logo teknologi resmi, tombol aksi selalu terlihat.
+// ══════════════════════════════════════════
+// Projects Component — Dark Blue Theme
+// ── Screenshot asli untuk project unggulan
+// ── Logo SVG resmi (Simple Icons) untuk card lainnya
+// ── Filter tabs & tombol aksi selalu terlihat
+// ══════════════════════════════════════════
+
 import { useState } from "react";
 import { projects, profile } from "../data";
 import { useFadeUp } from "../hooks/useFadeUp";
@@ -7,15 +13,16 @@ import TechIcon, { hasIcon } from "./TechIcon";
 const WIDE = ["PWA", "Scikit-Learn"];
 
 const FILTERS = [
-  { key: "all", label: "Semua" },
-  { key: "live", label: "Live demo" },
-  { key: "fullstack", label: "Full stack" },
-  { key: "ai-data", label: "AI & data" },
+  { key: "all",       label: "All" },
+  { key: "live",      label: "Live Demo" },
+  { key: "fullstack", label: "Full Stack" },
+  { key: "ai-data",   label: "AI & Data" },
 ];
 
 export default function Projects() {
-  const [active, setActive] = useState("all");
-  const heading = useFadeUp();
+  const [active, setActive]       = useState("all");
+  const [filterKey, setFilterKey] = useState(0);
+  const heading                   = useFadeUp();
 
   const filtered =
     active === "all"
@@ -24,36 +31,47 @@ export default function Projects() {
         ? projects.filter((p) => Boolean(p.demo))
         : projects.filter((p) => p.categories?.includes(active));
 
+  const handleFilter = (key) => {
+    if (key === active) return;
+    setActive(key);
+    setFilterKey((k) => k + 1);
+  };
+
   return (
     <section
       id="projects"
-      className="relative z-[1] border-t border-[rgba(255,244,220,0.1)] section-pad"
-      style={{ background: "#161614" }}
+      className="relative z-[1] border-t border-[rgba(0,180,255,0.12)] section-pad"
+      style={{ background: "#0d1426" }}
     >
+      {/* Header */}
       <div
         ref={heading.ref}
-        className={`fade-up ${heading.visible ? "visible" : ""} max-w-[1100px] mx-auto mb-10`}
+        className={`fade-up ${heading.visible ? "visible" : ""} text-center mb-[50px]`}
       >
-        <h2 className="text-[clamp(1.9rem,4vw,2.6rem)] font-extrabold text-[#ebe8df] tracking-[-0.02em] mb-3">
-          Proyek
+        <span className="font-mono text-[0.82rem] text-[#00c8ff] tracking-[0.08em] block mb-[10px]">
+          // what i've built
+        </span>
+        <h2 className="text-[clamp(2rem,4vw,2.8rem)] font-extrabold text-white tracking-[-1px] mb-[14px]">
+          Featured <span className="text-grad">Projects</span>
         </h2>
-        <p className="text-[#8d8a80] text-[1rem] max-w-[560px] leading-[1.7]">
-          Setiap proyek di bawah punya tautan yang bisa dibuka: live demo untuk dicoba langsung,
-          atau repositori GitHub untuk dibaca kodenya.
+        <p className="text-[#64748b] text-[1rem] max-w-[540px] mx-auto leading-[1.7]">
+          Koleksi proyek terverifikasi yang dapat langsung dikunjungi — mulai dari live demo aplikasi web hingga repositori open-source di GitHub.
         </p>
       </div>
 
-      <div className="flex gap-2 mb-8 flex-wrap max-w-[1100px] mx-auto" role="tablist" aria-label="Filter proyek">
+      {/* Filter Tabs */}
+      <div className="flex justify-center gap-[10px] mb-[50px] flex-wrap" role="tablist" aria-label="Filter projects">
         {FILTERS.map((f) => (
           <button
             key={f.key}
             role="tab"
             aria-selected={active === f.key}
-            onClick={() => setActive(f.key)}
-            className={`px-4 min-h-[44px] rounded-[8px] text-[0.88rem] font-semibold border transition-colors duration-150
+            onClick={() => handleFilter(f.key)}
+            className={`px-5 min-h-[42px] rounded-[20px] text-[0.85rem] font-semibold border
+                        transition-all duration-200
               ${active === f.key
-                ? "bg-[#e2a64a] text-[#111110] border-[#e2a64a]"
-                : "bg-transparent border-[rgba(255,244,220,0.14)] text-[#a8a59a] hover:text-[#ebe8df] hover:border-[rgba(255,244,220,0.3)]"
+                ? "bg-gradient-to-br from-[#00c8ff] to-[#3b82f6] text-[#080d18] border-transparent shadow-[0_4px_20px_rgba(0,200,255,0.25)]"
+                : "bg-[#111827] border-[rgba(0,180,255,0.12)] text-[#64748b] hover:text-[#e2e8f0] hover:border-[rgba(0,200,255,0.3)]"
               }`}
           >
             {f.label}
@@ -61,25 +79,30 @@ export default function Projects() {
         ))}
       </div>
 
+      {/* Grid */}
       <div
-        key={active}
-        className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5 max-w-[1100px] mx-auto mb-12"
+        key={filterKey}
+        className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6 max-w-[1200px] mx-auto mb-[50px]"
       >
         {filtered.map((project, i) => (
           <ProjectCard key={project.id} project={project} index={i} />
         ))}
       </div>
 
-      <div className="max-w-[1100px] mx-auto">
+      {/* View All */}
+      <div className="text-center">
         <a
           href={profile.github}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex items-center gap-2 font-semibold text-[0.92rem] min-h-[44px] text-[#ebe8df]
-                     underline underline-offset-4 decoration-[rgba(255,244,220,0.25)]
-                     hover:text-[#e2a64a] hover:decoration-[#e2a64a] transition-colors duration-150"
+          className="inline-flex items-center gap-2 font-bold text-[0.95rem] px-7 py-[14px]
+                     rounded-[14px] bg-transparent text-[#e2e8f0]
+                     border-[1.5px] border-[rgba(0,180,255,0.12)]
+                     hover:border-[#00c8ff] hover:bg-[rgba(0,200,255,0.06)]
+                     hover:-translate-y-0.5 hover:shadow-[0_8px_30px_rgba(0,200,255,0.1)]
+                     transition-all duration-200"
         >
-          Semua repositori di GitHub
+          Lihat Repositori Lainnya di GitHub
           <ArrowIcon />
         </a>
       </div>
@@ -88,52 +111,131 @@ export default function Projects() {
 }
 
 function ProjectCard({ project, index }) {
-  const logos = project.tech.filter((n) => hasIcon(n) && !WIDE.includes(n)).slice(0, 5);
+  const primaryUrl = project.demo || project.github;
+  const logos = project.tech.filter((n) => hasIcon(n) && !WIDE.includes(n)).slice(0, 4);
+
+  const openPrimary = () => {
+    if (primaryUrl) {
+      window.open(primaryUrl, "_blank", "noopener,noreferrer");
+    }
+  };
+
+  const handleKeyDown = (e) => {
+    if ((e.key === "Enter" || e.key === " ") && primaryUrl) {
+      e.preventDefault();
+      openPrimary();
+    }
+  };
 
   return (
     <article
-      className="filter-item flex flex-col bg-[#1a1a18] border border-[rgba(255,244,220,0.1)] rounded-[12px] overflow-hidden"
-      style={{ animationDelay: `${index * 0.05}s` }}
+      role={primaryUrl ? "link" : undefined}
+      tabIndex={primaryUrl ? 0 : undefined}
+      onClick={openPrimary}
+      onKeyDown={handleKeyDown}
+      className="filter-item project-card group bg-[#111827]
+                  border border-[rgba(0,180,255,0.12)] rounded-[20px]
+                  overflow-hidden flex flex-col cursor-pointer
+                  transition-all duration-300 ease-[cubic-bezier(.22,.68,0,1.2)]
+                  hover:-translate-y-2 hover:scale-[1.01]
+                  hover:border-[rgba(0,200,255,0.35)]
+                  hover:shadow-[0_24px_60px_rgba(0,200,255,0.1),0_0_0_1px_rgba(0,200,255,0.1)]
+                  focus:outline-none focus-visible:ring-2 focus-visible:ring-[#00c8ff]"
+      style={{ animationDelay: `${index * 0.06}s` }}
     >
-      {/* Strip logo teknologi */}
-      <div className="flex items-center gap-4 px-5 h-[72px] bg-[#232320] border-b border-[rgba(255,244,220,0.1)]">
-        {logos.map((name) => (
-          <TechIcon key={name} name={name} size={30} />
-        ))}
+      {/* Thumbnail */}
+      <div
+        className={`relative h-[196px] flex items-center justify-center
+                    bg-gradient-to-br ${project.gradient}
+                    border-b border-[rgba(0,180,255,0.12)] overflow-hidden`}
+      >
+        {project.image ? (
+          <>
+            <img
+              src={project.image}
+              alt={project.title}
+              loading="lazy"
+              className="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-105"
+            />
+            <div className="absolute inset-0 bg-gradient-to-t from-[#111827]/90 via-[#111827]/20 to-transparent pointer-events-none" />
+          </>
+        ) : (
+          <div className="flex items-center justify-center gap-3 px-6 flex-wrap">
+            {logos.map((name) => (
+              <div
+                key={name}
+                title={name}
+                className="w-12 h-12 rounded-xl bg-[rgba(8,13,24,0.72)] border border-[rgba(0,180,255,0.18)]
+                           flex items-center justify-center backdrop-blur-sm
+                           transition-transform duration-300 group-hover:scale-105"
+              >
+                <TechIcon name={name} size={26} />
+              </div>
+            ))}
+          </div>
+        )}
+
+        {/* Always-visible status pill */}
+        <div className="absolute top-3 left-3 z-[2]">
+          {project.demo ? (
+            <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full
+                             bg-[rgba(8,13,24,0.82)] border border-[rgba(34,197,94,0.35)]
+                             text-[0.68rem] font-mono font-bold text-[#22c55e] backdrop-blur-sm">
+              <span className="badge-dot" />
+              Live Demo
+            </span>
+          ) : (
+            <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full
+                             bg-[rgba(8,13,24,0.82)] border border-[rgba(0,200,255,0.28)]
+                             text-[0.68rem] font-mono font-bold text-[#00c8ff] backdrop-blur-sm">
+              Open Source
+            </span>
+          )}
+        </div>
       </div>
 
-      <div className="p-5 flex flex-col flex-1">
-        <div className="flex items-center justify-between gap-3 mb-2">
-          <span className="font-mono text-[0.72rem] text-[#8d8a80]">{project.label}</span>
-          {project.demo ? (
-            <span className="inline-flex items-center gap-1.5 font-mono text-[0.72rem] text-[#22c55e]">
-              <span className="w-1.5 h-1.5 rounded-full bg-[#22c55e]" />
-              Online
+      {/* Info */}
+      <div className="p-[22px] flex flex-col flex-1">
+        <span className="font-mono text-[0.7rem] text-[#00c8ff] uppercase tracking-[0.1em] mb-[6px]">
+          {project.label}
+        </span>
+        <h3 className="text-[1.06rem] font-bold text-white mb-2 leading-[1.3]
+                       group-hover:text-grad transition-all duration-300">
+          {project.title}
+        </h3>
+        <p className="text-[#64748b] text-[0.84rem] leading-[1.6] mb-4 flex-1">
+          {project.desc}
+        </p>
+        <div className="flex flex-wrap gap-[6px]">
+          {project.tech.map((t) => (
+            <span
+              key={t}
+              className="bg-[rgba(0,200,255,0.08)] border border-[rgba(0,200,255,0.18)]
+                         text-[#00c8ff] rounded-[6px] px-[10px] py-[3px]
+                         font-mono text-[0.7rem]
+                         group-hover:bg-[rgba(0,200,255,0.12)]
+                         transition-colors duration-200"
+            >
+              {t}
             </span>
-          ) : null}
+          ))}
         </div>
 
-        <h3 className="text-[1.1rem] font-bold text-[#ebe8df] mb-2 leading-[1.3]">{project.title}</h3>
-        <p className="text-[#a8a59a] text-[0.88rem] leading-[1.65] mb-5 flex-1">{project.desc}</p>
-
-        <ul className="flex flex-wrap gap-x-3 gap-y-1 mb-5 font-mono text-[0.72rem] text-[#8d8a80]">
-          {project.tech.map((t) => (
-            <li key={t}>{t}</li>
-          ))}
-        </ul>
-
-        <div className="pt-4 border-t border-[rgba(255,244,220,0.1)] flex items-center gap-2.5">
+        {/* Always-visible action buttons */}
+        <div className="pt-4 mt-4 border-t border-[rgba(0,180,255,0.1)] flex items-center gap-2.5">
           {project.demo && (
             <a
               href={project.demo}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex-1 inline-flex items-center justify-center gap-2 min-h-[44px] px-4 rounded-[8px]
-                         font-bold text-[0.85rem] bg-[#e2a64a] text-[#111110]
-                         hover:bg-[#edb766] transition-colors duration-150"
+              onClick={(e) => e.stopPropagation()}
+              className="flex-1 inline-flex items-center justify-center gap-2 min-h-[42px] px-3.5
+                         rounded-[10px] font-bold text-[0.8rem]
+                         bg-gradient-to-br from-[#00c8ff] to-[#3b82f6] text-[#080d18]
+                         hover:opacity-90 transition-all duration-200"
             >
-              {project.demoLabel || "Coba live demo"}
               <ExternalIcon />
+              {project.demoLabel || "Coba Live Demo"}
             </a>
           )}
           {project.github && (
@@ -141,12 +243,16 @@ function ProjectCard({ project, index }) {
               href={project.github}
               target="_blank"
               rel="noopener noreferrer"
-              className={`${project.demo ? "" : "flex-1 "}inline-flex items-center justify-center gap-2 min-h-[44px] px-4 rounded-[8px]
-                         font-semibold text-[0.85rem] text-[#ebe8df] border border-[rgba(255,244,220,0.18)]
-                         hover:border-[#e2a64a] hover:text-[#e2a64a] transition-colors duration-150`}
+              onClick={(e) => e.stopPropagation()}
+              className={`${project.demo ? "" : "flex-1 "}inline-flex items-center justify-center gap-1.5 min-h-[42px] px-3.5
+                         rounded-[10px] font-semibold text-[0.8rem] bg-transparent
+                         border border-[rgba(0,180,255,0.2)] text-[#e2e8f0]
+                         hover:border-[#00c8ff] hover:text-[#00c8ff] hover:bg-[rgba(0,200,255,0.06)]
+                         transition-all duration-200`}
             >
-              <TechIcon name="GitHub" size={16} mono />
-              {project.demo ? "Kode" : "Lihat di GitHub"}
+              <TechIcon name="GitHub" size={15} mono />
+              {project.demo ? "GitHub" : "Lihat di GitHub"}
+              {!project.demo && <ExternalIcon />}
             </a>
           )}
         </div>
@@ -155,6 +261,7 @@ function ProjectCard({ project, index }) {
   );
 }
 
+// ── Icons ──
 const ExternalIcon = () => (
   <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2">
     <path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6" />
@@ -163,7 +270,7 @@ const ExternalIcon = () => (
   </svg>
 );
 const ArrowIcon = () => (
-  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2">
+  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
     <line x1="5" y1="12" x2="19" y2="12" />
     <polyline points="12 5 19 12 12 19" />
   </svg>

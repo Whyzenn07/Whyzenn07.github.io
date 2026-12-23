@@ -20,18 +20,20 @@ export default function About() {
   return (
     <section
       id="about"
-      className="relative z-[1] border-t border-[rgba(255,244,220,0.12)] section-pad"
-      style={{ background: '#111110' }}
+      className="relative z-[1] border-t border-[rgba(0,180,255,0.12)] section-pad"
+      style={{ background: '#080d18' }}
     >
 
       {/* Section Header */}
-      <div ref={heading.ref} className={`fade-up ${heading.visible ? 'visible' : ''} max-w-[1100px] mx-auto mb-12`}>
-        
-        <h2 className="text-[clamp(1.9rem,4vw,2.6rem)] font-extrabold text-[#ebe8df] tracking-[-0.02em] mb-3">
-          Tentang saya
+      <div ref={heading.ref} className={`fade-up ${heading.visible ? 'visible' : ''} text-center mb-[70px]`}>
+        <span className="font-mono text-[0.82rem] text-[#00c8ff] tracking-[0.08em] block mb-[10px]">
+          // who am i
+        </span>
+        <h2 className="text-[clamp(2rem,4vw,2.8rem)] font-extrabold text-white tracking-[-1px] mb-[14px]">
+          About <span className="text-grad">Me</span>
         </h2>
-        <p className="text-[#8d8a80] text-[1rem] max-w-[560px] leading-[1.7]">
-          Developer dari Semarang. Saya suka membangun produk yang benar-benar dipakai orang.
+        <p className="text-[#64748b] text-[1rem] max-w-[500px] mx-auto leading-[1.7]">
+          Passionate developer dari Semarang yang suka membangun produk digital yang bermakna.
         </p>
       </div>
 
@@ -40,23 +42,48 @@ export default function About() {
 
         {/* Photo Column */}
         <div ref={photo.ref} className={`fade-up ${photo.visible ? 'visible' : ''} about-photo-col`}>
-          <div style={{ borderRadius: 12, overflow: 'hidden', aspectRatio: '4/5', position: 'relative' }}>
+          <div style={{ borderRadius: 28, overflow: 'hidden', aspectRatio: '4/5', position: 'relative' }}>
             <img
               src={wahyuPhoto}
               alt={profile.name}
               style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'top', display: 'block' }}
             />
+            {/* Bottom overlay */}
+            <div style={{
+              position: 'absolute', bottom: 0, left: 0, right: 0, height: '40%',
+              background: 'linear-gradient(to top, rgba(8,13,24,0.6), transparent)',
+              pointerEvents: 'none'
+            }} />
+          </div>
+
+          {/* Floating: Experience */}
+          <div className="float-card-1 absolute bottom-7 -right-6
+                          bg-[#111827] border border-[rgba(0,180,255,0.18)]
+                          rounded-[16px] px-[18px] py-[14px]
+                          shadow-[0_8px_32px_rgba(0,0,0,0.5),0_0_0_1px_rgba(0,200,255,0.05)]
+                          backdrop-blur-[10px]">
+            <div className="text-[1.5rem] font-extrabold text-grad leading-none number-glow">1+</div>
+            <div className="text-[0.72rem] text-[#64748b] font-semibold mt-[2px]">Year Exp.</div>
+          </div>
+
+          {/* Floating: Projects */}
+          <div className="float-card-2 absolute top-7 -right-6
+                          bg-[#111827] border border-[rgba(0,180,255,0.18)]
+                          rounded-[16px] px-[18px] py-[14px]
+                          shadow-[0_8px_32px_rgba(0,0,0,0.5),0_0_0_1px_rgba(0,200,255,0.05)]">
+            <div className="text-[1.5rem] font-extrabold text-grad leading-none number-glow">15+</div>
+            <div className="text-[0.72rem] text-[#64748b] font-semibold mt-[2px]">Projects</div>
           </div>
         </div>
 
         {/* Content Column */}
         <div ref={content.ref} className={`fade-up delay-1 ${content.visible ? 'visible' : ''} about-content-col`}>
-          <h3 className="text-[1.7rem] font-extrabold text-[#ebe8df] tracking-[-0.5px] mb-5">
-            Halo, saya {profile.name}
+          <h3 className="text-[1.7rem] font-extrabold text-white tracking-[-0.5px] mb-5">
+            Halo! Saya {profile.name}
           </h3>
 
           {profile.bio.map((para, i) => (
-            <p key={i} className="text-[#8d8a80] text-[0.97rem] leading-[1.85] mb-4">{para}</p>
+            <p key={i} className="text-[#64748b] text-[0.97rem] leading-[1.85] mb-4">{para}</p>
           ))}
 
           {/* Info Grid — menggunakan CSS class, bukan Tailwind responsive prefix */}
@@ -65,15 +92,15 @@ export default function About() {
               { icon: <LocationIcon />, label: 'Lokasi',     val: profile.location  },
               { icon: <EmailIcon />,    label: 'Email',      val: profile.email     },
               { icon: <EduIcon />,      label: 'Pendidikan', val: profile.education },
-              { icon: <ClockIcon />,    label: 'Status',     val: 'Terbuka untuk kerja', green: true },
+              { icon: <ClockIcon />,    label: 'Status',     val: 'Available', green: true },
             ].map(item => (
               <div key={item.label} className="about-info-item">
                 <div style={{
                   width: 36, height: 36, flexShrink: 0,
                   display: 'flex', alignItems: 'center', justifyContent: 'center',
-                  background: 'rgba(226,166,74,0.08)',
-                  border: '1px solid rgba(226,166,74,0.15)',
-                  borderRadius: 10, color: '#e2a64a'
+                  background: 'rgba(0,200,255,0.08)',
+                  border: '1px solid rgba(0,200,255,0.15)',
+                  borderRadius: 10, color: '#00c8ff'
                 }}>
                   {item.icon}
                 </div>
@@ -84,23 +111,42 @@ export default function About() {
               </div>
             ))}
           </div>
+
+          {/* Tech Tags */}
+          <p className="text-[0.82rem] font-bold text-[#64748b] uppercase tracking-[0.08em] mb-3">Tech Stack</p>
+          <div className="flex flex-wrap gap-2 mb-8">
+            {['React','Next.js','TypeScript','Laravel','Node.js','Python','MySQL','PostgreSQL','Tailwind CSS','Docker','Git'].map(t => (
+              <span key={t}
+                    className="bg-[#111827] border border-[rgba(0,180,255,0.12)] rounded-lg
+                               px-[14px] py-[6px] font-mono text-[0.78rem] text-[#00c8ff]
+                               hover:border-[#00c8ff] hover:bg-[rgba(0,200,255,0.07)]
+                               transition-all duration-200 cursor-default">
+                {t}
+              </span>
+            ))}
+          </div>
+
           {/* Action Buttons */}
           <div className="flex gap-[14px] flex-wrap">
             <button onClick={() => scrollTo('projects')}
-                    className="inline-flex items-center gap-2 font-bold text-[0.95rem] px-6 min-h-[48px]
-                               rounded-[10px] bg-[#e2a64a] text-[#111110]
+                    className="inline-flex items-center gap-2 font-bold text-[0.95rem] px-7 py-[14px]
+                               rounded-[14px] bg-gradient-to-br from-[#00c8ff] to-[#3b82f6] text-[#080d18]
+                               hover:-translate-y-0.5 hover:shadow-[0_8px_30px_rgba(0,200,255,0.3)]
                                transition-all duration-200">
-              Lihat proyek
+              Lihat Projects
+              <ArrowIcon />
             </button>
             <a href={profile.cvLink}
                target="_blank"
                rel="noreferrer"
-               className="inline-flex items-center gap-2 font-bold text-[0.95rem] px-6 min-h-[48px]
-                          rounded-[10px] bg-transparent text-[#ebe8df]
-                          border-[1.5px] border-[rgba(255,244,220,0.12)]
-                          hover:border-[#e2a64a] hover:bg-[rgba(226,166,74,0.06)]
+               className="inline-flex items-center gap-2 font-bold text-[0.95rem] px-7 py-[14px]
+                          rounded-[14px] bg-transparent text-[#e2e8f0]
+                          border-[1.5px] border-[rgba(0,180,255,0.12)]
+                          hover:border-[#00c8ff] hover:bg-[rgba(0,200,255,0.06)]
+                          hover:-translate-y-0.5
                           transition-all duration-200">
-              Lihat CV
+              Download CV
+              <DownloadIcon />
             </a>
           </div>
         </div>

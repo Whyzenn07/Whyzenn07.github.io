@@ -12,13 +12,13 @@
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
     :root {
-      --cyan: #e2a64a;
-      --blue: #e2a64a;
-      --dark: #111110;
-      --card: #1a1a18;
-      --border: rgba(255,244,220,0.12);
-      --text: #ebe8df;
-      --muted: #8d8a80;
+      --cyan: #00c8ff;
+      --blue: #3b82f6;
+      --dark: #080d18;
+      --card: #111827;
+      --border: rgba(0,200,255,0.15);
+      --text: #e2e8f0;
+      --muted: #64748b;
       --green: #22c55e;
     }
 
@@ -56,7 +56,7 @@
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      background: var(--cyan);
+      background: linear-gradient(135deg, var(--cyan), var(--blue));
       color: var(--dark);
       font-family: 'Inter', sans-serif;
       font-weight: 700;
@@ -69,7 +69,7 @@
     }
     .btn-print:hover {
       transform: translateY(-1px);
-      box-shadow: 0 6px 20px rgba(226,166,74,0.3);
+      box-shadow: 0 6px 20px rgba(0,200,255,0.3);
     }
     .btn-back {
       display: inline-flex;
@@ -105,7 +105,10 @@
       font-weight: 900;
       letter-spacing: -1.5px;
       line-height: 1.05;
-      color: var(--text);
+      background: linear-gradient(135deg, #ffffff 0%, var(--cyan) 60%, var(--blue) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
     }
     .cv-title {
       font-size: 1rem;
@@ -196,7 +199,7 @@
       font-family: 'JetBrains Mono', monospace;
       white-space: nowrap;
       flex-shrink: 0;
-      background: rgba(226,166,74,0.08);
+      background: rgba(0,200,255,0.07);
       border: 1px solid var(--border);
       border-radius: 6px;
       padding: 2px 8px;
@@ -247,7 +250,7 @@
       gap: 6px;
     }
     .cv-skill-tag {
-      background: rgba(226,166,74,0.08);
+      background: rgba(0,200,255,0.07);
       border: 1px solid var(--border);
       border-radius: 6px;
       padding: 3px 10px;
@@ -289,8 +292,8 @@
       font-family: 'JetBrains Mono', monospace;
       font-size: 0.68rem;
       color: var(--blue);
-      background: rgba(226,166,74,0.08);
-      border: 1px solid rgba(226,166,74,0.2);
+      background: rgba(59,130,246,0.08);
+      border: 1px solid rgba(59,130,246,0.2);
       border-radius: 4px;
       padding: 1px 7px;
     }
@@ -334,7 +337,7 @@
         --card: #f8fafc;
         --border: #e2e8f0;
         --text: #1e293b;
-        --muted: #8d8a80;
+        --muted: #64748b;
         --green: #16a34a;
       }
 
@@ -555,31 +558,31 @@
       <div class="cv-section-title">Proyek Unggulan</div>
       <div class="cv-projects-grid">
         <div class="cv-project-card">
-          <div class="cv-project-title">🌋 Wisata Merapi – Lava Tour Jeep &amp; Online Booking</div>
+          <div class="cv-project-title">Juragantoken — AI API Gateway</div>
+          <div class="cv-project-desc">Platform gateway API AI terpadu dengan satu API Key untuk mengakses 60+ model AI bagi developer &amp; enterprise.</div>
+          <div class="cv-project-tech">
+            <span>Next.js</span><span>React</span><span>TypeScript</span><span>Tailwind</span><span>Node.js</span>
+          </div>
+        </div>
+        <div class="cv-project-card">
+          <div class="cv-project-title">Wisata Merapi – Lava Tour Jeep &amp; Online Booking</div>
           <div class="cv-project-desc">Client project website profil &amp; reservasi real-time dengan katalog 6 paket &amp; tiket booking WhatsApp.</div>
           <div class="cv-project-tech">
             <span>Next.js</span><span>React</span><span>TypeScript</span><span>Tailwind</span><span>Supabase</span>
           </div>
         </div>
         <div class="cv-project-card">
-          <div class="cv-project-title">📱 Absensiku – Sistem Presensi QR Code &amp; PWA</div>
+          <div class="cv-project-title">Absensiku – Sistem Presensi QR Code &amp; PWA</div>
           <div class="cv-project-desc">Aplikasi presensi perkuliahan berbasis QR Code dinamis, manajemen role, &amp; Progressive Web App.</div>
           <div class="cv-project-tech">
             <span>Laravel 13</span><span>PHP</span><span>MySQL</span><span>PWA</span>
           </div>
         </div>
         <div class="cv-project-card">
-          <div class="cv-project-title">📚 Neural Book Software – PDF Chapter &amp; OCR Extractor</div>
+          <div class="cv-project-title">Neural Book Software – PDF Chapter &amp; OCR Extractor</div>
           <div class="cv-project-desc">Pemecah bab PDF buku dengan ekstraksi OCR paralel multi-thread &amp; batch export PDF/Markdown ZIP.</div>
           <div class="cv-project-tech">
             <span>Python</span><span>FastAPI</span><span>React</span><span>Docker</span>
-          </div>
-        </div>
-        <div class="cv-project-card">
-          <div class="cv-project-title">🛡️ Malware Detection ML &amp; RFM Segmentation</div>
-          <div class="cv-project-desc">Klasifikasi malware berbasis Naive Bayes &amp; SVM serta analisis segmentasi pelanggan e-commerce.</div>
-          <div class="cv-project-tech">
-            <span>Python</span><span>Scikit-Learn</span><span>Pandas</span><span>PyTorch</span>
           </div>
         </div>
       </div>

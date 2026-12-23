@@ -1,5 +1,5 @@
 // Logo teknologi resmi (Simple Icons). Warna brand dipakai apa adanya;
-// brand yang terlalu gelap untuk latar gelap diganti ke warna teks terang.
+// brand yang terlalu gelap untuk latar biru gelap (#080d18 / #111827) diterangkan agar tetap terbaca.
 import {
   siReact, siNextdotjs, siTypescript, siJavascript, siLaravel, siNodedotjs,
   siPython, siMysql, siPostgresql, siTailwindcss, siDocker, siGit, siFastapi,
@@ -18,7 +18,7 @@ const ICONS = {
   'HTML & CSS': siHtml5, 'CSS': siCss,
 }
 
-const FALLBACK = '#ebe8df'
+const FALLBACK = '#e2e8f0'
 
 function readable(hex) {
   const n = parseInt(hex, 16)

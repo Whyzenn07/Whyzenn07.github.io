@@ -45,11 +45,11 @@ export default function Navbar() {
     <>
       <nav
         className="fixed top-0 left-0 right-0 z-[999] flex items-center justify-between
-                   bg-[rgba(17,17,16,0.82)] backdrop-blur-xl
-                   border-b border-[rgba(255,244,220,0.12)]
+                   bg-[rgba(8,13,24,0.82)] backdrop-blur-xl
+                   border-b border-[rgba(0,180,255,0.12)]
                    transition-all duration-300"
         style={{
-          padding: '14px clamp(16px, 5vw, 60px)',
+          padding: '18px clamp(16px, 5vw, 60px)',
           boxShadow: scrolled ? '0 4px 30px rgba(0,0,0,0.35)' : 'none',
         }}
       >
@@ -70,16 +70,16 @@ export default function Navbar() {
                 className={`relative px-[18px] py-2 rounded-[10px] text-sm font-semibold
                             transition-all duration-200
                   ${active === link.href
-                    ? 'text-[#ebe8df] bg-[#1a1a18]'
-                    : 'text-[#8d8a80] hover:text-[#ebe8df] hover:bg-[#1a1a18]'
+                    ? 'text-[#e2e8f0] bg-[#111827]'
+                    : 'text-[#64748b] hover:text-[#e2e8f0] hover:bg-[#111827]'
                   }`}
               >
                 {link.label}
                 {/* Active indicator dot */}
                 {active === link.href && (
                   <span className="absolute bottom-[4px] left-1/2 -translate-x-1/2
-                                   w-[4px] h-[4px] rounded-full bg-[#e2a64a]
-                                   shadow-[0_0_6px_#e2a64a]" />
+                                   w-[4px] h-[4px] rounded-full bg-[#00c8ff]
+                                   shadow-[0_0_6px_#00c8ff]" />
                 )}
               </button>
             </li>
@@ -89,9 +89,10 @@ export default function Navbar() {
         {/* Let's Talk Button */}
         <button
           onClick={() => scrollTo('contact')}
-          className="hidden md:block font-bold text-sm px-[22px] py-[10px] rounded-xl text-[#111110]
-                     bg-[#e2a64a]
-                     hover:opacity-85 transition-all duration-200"
+          className="hidden md:block font-bold text-sm px-[22px] py-[10px] rounded-xl text-[#080d18]
+                     bg-gradient-to-br from-[#00c8ff] to-[#3b82f6]
+                     hover:opacity-85 hover:-translate-y-px hover:shadow-[0_6px_20px_rgba(0,200,255,0.3)]
+                     transition-all duration-200"
         >
           Let's Talk
         </button>
@@ -100,7 +101,7 @@ export default function Navbar() {
         <button
           onClick={() => setMobileOpen(o => !o)}
           className={`flex md:hidden flex-col gap-[5px] bg-transparent border-none
-                      cursor-pointer p-2 rounded-lg hover:bg-[#1a1a18]
+                      cursor-pointer p-2 rounded-lg hover:bg-[#111827]
                       transition-colors duration-200 ${mobileOpen ? 'ham-open' : ''}`}
           aria-label="Toggle menu"
           aria-expanded={mobileOpen}
@@ -115,8 +116,8 @@ export default function Navbar() {
       {mobileOpen && (
         <div
           className="mobile-menu-slide fixed top-[73px] left-0 right-0 z-[998]
-                     bg-[rgba(17,17,16,0.97)] backdrop-blur-xl
-                     border-b border-[rgba(255,244,220,0.12)] px-6 pb-6 pt-4"
+                     bg-[rgba(8,13,24,0.97)] backdrop-blur-xl
+                     border-b border-[rgba(0,180,255,0.12)] px-6 pb-6 pt-4"
         >
           <ul className="list-none flex flex-col gap-1">
             {navLinks.map(link => (
@@ -126,24 +127,24 @@ export default function Navbar() {
                   className={`flex items-center gap-2 w-full text-left px-4 py-3 rounded-[10px]
                               font-semibold transition-all duration-200
                     ${active === link.href
-                      ? 'bg-[#1a1a18] text-[#ebe8df]'
-                      : 'text-[#8d8a80] hover:bg-[#1a1a18] hover:text-[#ebe8df]'
+                      ? 'bg-[#111827] text-[#e2e8f0]'
+                      : 'text-[#64748b] hover:bg-[#111827] hover:text-[#e2e8f0]'
                     }`}
                 >
                   {active === link.href && (
-                    <span className="w-[5px] h-[5px] rounded-full bg-[#e2a64a]
-                                     shadow-[0_0_6px_#e2a64a] flex-shrink-0" />
+                    <span className="w-[5px] h-[5px] rounded-full bg-[#00c8ff]
+                                     shadow-[0_0_6px_#00c8ff] flex-shrink-0" />
                   )}
                   {link.label}
                 </button>
               </li>
             ))}
           </ul>
-          <div className="mt-4 pt-4 border-t border-[rgba(255,244,220,0.1)]">
+          <div className="mt-4 pt-4 border-t border-[rgba(0,180,255,0.1)]">
             <button
               onClick={() => scrollTo('contact')}
-              className="w-full font-bold text-sm py-3 rounded-xl text-[#111110]
-                         bg-[#e2a64a]
+              className="w-full font-bold text-sm py-3 rounded-xl text-[#080d18]
+                         bg-gradient-to-br from-[#00c8ff] to-[#3b82f6]
                          hover:opacity-90 transition-all duration-200"
             >
               Let's Talk
