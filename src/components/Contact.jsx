@@ -234,9 +234,9 @@ export default function Contact() {
                           rounded-[14px] flex items-start gap-3">
             <span className="text-[1.1rem] flex-shrink-0 mt-[1px]">⚡</span>
             <p className="text-[0.78rem] text-[#64748b] leading-[1.6]">
-              Pesan kamu akan langsung diteruskan ke{' '}
-              <span className="text-[#00c8ff] font-semibold">Gmail</span> dan{' '}
-              <span className="text-[#22c55e] font-semibold">WhatsApp</span> saya secara otomatis.
+              Form akan mengirim pesan otomatis ke{' '}
+              <span className="text-[#00c8ff] font-semibold">Gmail</span> saya, atau klik tombol{' '}
+              <span className="text-[#22c55e] font-semibold">Chat WhatsApp</span> untuk langsung terhubung ke WhatsApp.
             </p>
           </div>
         </div>

@@ -71,7 +71,7 @@ export default function About() {
                           bg-[#111827] border border-[rgba(0,180,255,0.18)]
                           rounded-[16px] px-[18px] py-[14px]
                           shadow-[0_8px_32px_rgba(0,0,0,0.5),0_0_0_1px_rgba(0,200,255,0.05)]">
-            <div className="text-[1.5rem] font-extrabold text-grad leading-none number-glow">20+</div>
+            <div className="text-[1.5rem] font-extrabold text-grad leading-none number-glow">15+</div>
             <div className="text-[0.72rem] text-[#64748b] font-semibold mt-[2px]">Projects</div>
           </div>
         </div>
@@ -115,7 +115,7 @@ export default function About() {
           {/* Tech Tags */}
           <p className="text-[0.82rem] font-bold text-[#64748b] uppercase tracking-[0.08em] mb-3">Tech Stack</p>
           <div className="flex flex-wrap gap-2 mb-8">
-            {['React','Next.js','TypeScript','Node.js','Python','PostgreSQL','MongoDB','Docker','AWS','Git'].map(t => (
+            {['React','Next.js','TypeScript','Laravel','Node.js','Python','MySQL','PostgreSQL','Tailwind CSS','Docker','Git'].map(t => (
               <span key={t}
                     className="bg-[#111827] border border-[rgba(0,180,255,0.12)] rounded-lg
                                px-[14px] py-[6px] font-mono text-[0.78rem] text-[#00c8ff]

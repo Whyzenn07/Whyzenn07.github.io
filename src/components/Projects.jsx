@@ -153,7 +153,7 @@ function ProjectCard({ project, index }) {
               <GitHubIcon />
             </a>
           )}
-          {project.demo && project.demo !== "#" && (
+          {project.demo && project.demo !== "#" && project.demo !== project.github && (
             <a
               href={project.demo}
               target="_blank"
@@ -167,6 +167,15 @@ function ProjectCard({ project, index }) {
             >
               <ExternalIcon />
             </a>
+          )}
+          {(!project.github || project.github === "#") && (!project.demo || project.demo === "#") && (
+            <span
+              className="px-2.5 py-1 rounded-lg bg-[rgba(8,13,24,0.85)]
+                         border border-[rgba(0,180,255,0.18)] text-[0.68rem]
+                         font-mono text-[#94a3b8] backdrop-blur-sm"
+            >
+              Private / Research
+            </span>
           )}
         </div>
       </div>
