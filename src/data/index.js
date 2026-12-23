@@ -11,7 +11,7 @@ import getconnectxSvg  from "../assets/projects/getconnectx.svg";
 import malwareMlSvg        from "../assets/projects/malware-ml.svg";
 import rfmAnalyticsSvg     from "../assets/projects/rfm-analytics.svg";
 import cosanKopiSvg        from "../assets/projects/cosan-kopi.svg";
-import budgetVisualizerSvg from "../assets/projects/budget-visualizer.svg";
+import skipsUniSvg         from "../assets/projects/skips-uni.svg";
 
 export const profile = {
   name: "Wahyu Argo Mulyo",
@@ -161,16 +161,16 @@ export const projects = [
   {
     id: 9,
     categories: ["frontend"],
-    label: "Frontend · Interactive App",
-    title: "Expense & Budget Visualizer",
-    desc: "Aplikasi pencatat pengeluaran harian interaktif dengan visualisasi grafik kategori real-time (Chart.js), batas pengeluaran (spending limit), sortir transaksi, serta dark/light mode.",
-    tech: ["JavaScript", "HTML & CSS", "Chart.js", "LocalStorage"],
-    image: budgetVisualizerSvg,
-    github: "https://github.com/Whyzenn07/CodingCamp-30Mar26-WahyuArgoMulyo",
-    demo: "https://whyzenn07.github.io/CodingCamp-30Mar26-WahyuArgoMulyo/",
+    label: "Frontend · Higher Ed Landing",
+    title: "SKIPS University — B.Tech CS Landing Page",
+    desc: "Landing page admisi universitas B.Tech Computer Science & IT (kolaborasi IBM) dengan 20+ section modular, ticker interaktif, modal pendaftaran tervalidasi Zod, dan optimasi gambar AVIF/WebP.",
+    tech: ["Next.js", "React", "TypeScript", "Tailwind CSS"],
+    image: skipsUniSvg,
+    github: "",
+    demo: "https://skips-university-landing-page.vercel.app",
     demoLabel: "Coba Live Demo",
     featured: false,
-    gradient: "from-[#14142b] to-[#28245c]",
+    gradient: "from-[#071c29] to-[#004d6d]",
   },
 ];
 

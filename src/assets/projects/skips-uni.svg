@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" width="640" height="400">
+  <defs>
+    <linearGradient id="suBg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#071622"/>
+      <stop offset="100%" stop-color="#0a2d42"/>
+    </linearGradient>
+    <linearGradient id="suHero" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#004d6d"/>
+      <stop offset="100%" stop-color="#00397A"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Outer dark-blue matte -->
+  <rect width="640" height="400" fill="url(#suBg)"/>
+  <circle cx="490" cy="180" r="165" fill="#004d6d" opacity="0.22"/>
+
+  <!-- Browser Window -->
+  <rect x="40" y="54" width="560" height="314" rx="14" fill="#FFFFFF" stroke="#1b4965" stroke-width="1.5"/>
+
+  <!-- Window chrome -->
+  <path d="M40 68a14 14 0 0 1 14-14h532a14 14 0 0 1 14 14v18H40V68z" fill="#E6EEF3"/>
+  <circle cx="60" cy="70" r="4" fill="#EF4444"/>
+  <circle cx="74" cy="70" r="4" fill="#F59E0B"/>
+  <circle cx="88" cy="70" r="4" fill="#22C55E"/>
+  <rect x="116" y="61" width="262" height="18" rx="6" fill="#FFFFFF"/>
+  <text x="128" y="73" font-family="ui-monospace, monospace" font-size="8.6" fill="#334155">skips-university-landing-page.vercel.app</text>
+
+  <!-- Clean White Navbar -->
+  <rect x="40" y="86" width="560" height="40" fill="#FFFFFF"/>
+  <line x1="40" y1="126" x2="600" y2="126" stroke="#E0E0E0" stroke-width="1"/>
+  <!-- Brand mark -->
+  <rect x="60" y="94" width="24" height="24" rx="6" fill="#004d6d"/>
+  <text x="72" y="110.5" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10.5" font-weight="800" fill="#FFFFFF">SK</text>
+  <text x="91" y="105" font-family="system-ui, sans-serif" font-size="10" font-weight="800" fill="#004d6d" letter-spacing="0.4">SKIPS</text>
+  <text x="91" y="115" font-family="system-ui, sans-serif" font-size="7.5" font-weight="700" fill="#475569" letter-spacing="0.8">UNIVERSITY</text>
+  <!-- Nav links -->
+  <g font-family="system-ui, sans-serif" font-size="9" font-weight="600" fill="#334155">
+    <text x="236" y="110">Program</text>
+    <text x="290" y="110">IBM</text>
+    <text x="326" y="110">Placements</text>
+    <text x="394" y="110">Faculty</text>
+  </g>
+  <!-- Apply CTA -->
+  <rect x="506" y="95" width="74" height="22" rx="6" fill="#004d6d"/>
+  <text x="543" y="109.5" text-anchor="middle" font-family="system-ui, sans-serif" font-size="9" font-weight="700" fill="#FFFFFF">Apply Now</text>
+
+  <!-- Split Hero Banner -->
+  <rect x="40" y="126" width="560" height="156" fill="url(#suHero)"/>
+  <circle cx="520" cy="180" r="90" fill="#7faf81" opacity="0.14"/>
+
+  <!-- Left Hero Copy -->
+  <rect x="60" y="146" width="142" height="18" rx="9" fill="#7faf81" opacity="0.24" stroke="#7faf81" stroke-width="0.9"/>
+  <text x="131" y="158" text-anchor="middle" font-family="ui-monospace, monospace" font-size="7.5" font-weight="700" fill="#d9f0da" letter-spacing="0.5">ADMISSIONS OPEN 2026</text>
+
+  <text x="60" y="186" font-family="system-ui, sans-serif" font-size="18.5" font-weight="800" fill="#FFFFFF">B.Tech in Computer</text>
+  <text x="60" y="207" font-family="system-ui, sans-serif" font-size="18.5" font-weight="800" fill="#FFFFFF">Science &amp; IT</text>
+  <text x="60" y="226" font-family="system-ui, sans-serif" font-size="9.5" font-weight="600" fill="#b7d7c0">In Collaboration with IBM · Ahmedabad</text>
+
+  <rect x="60" y="238" width="124" height="26" rx="6" fill="#FFFFFF"/>
+  <text x="122" y="254.5" text-anchor="middle" font-family="system-ui, sans-serif" font-size="9.2" font-weight="800" fill="#004d6d">Apply for Admission</text>
+
+  <!-- Right Floating Admission Inquiry Card -->
+  <rect x="404" y="138" width="176" height="132" rx="10" fill="#FFFFFF"/>
+  <text x="418" y="156" font-family="system-ui, sans-serif" font-size="9.5" font-weight="800" fill="#004d6d">Admission Inquiry</text>
+  <rect x="418" y="164" width="148" height="18" rx="4" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="0.8"/>
+  <text x="426" y="176" font-family="system-ui, sans-serif" font-size="7.5" fill="#64748B">Full Name</text>
+  <rect x="418" y="187" width="148" height="18" rx="4" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="0.8"/>
+  <text x="426" y="199" font-family="system-ui, sans-serif" font-size="7.5" fill="#64748B">Email Address</text>
+  <rect x="418" y="210" width="148" height="18" rx="4" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="0.8"/>
+  <text x="426" y="222" font-family="system-ui, sans-serif" font-size="7.5" fill="#64748B">Phone Number</text>
+  <rect x="418" y="236" width="148" height="22" rx="5" fill="#004d6d"/>
+  <text x="492" y="250" text-anchor="middle" font-family="system-ui, sans-serif" font-size="8.5" font-weight="700" fill="#FFFFFF">Submit Inquiry</text>
+
+  <!-- Scrolling Ticker Strip -->
+  <rect x="40" y="282" width="560" height="20" fill="#00397A"/>
+  <text x="320" y="295" text-anchor="middle" font-family="ui-monospace, monospace" font-size="7.5" font-weight="700" fill="#d9f0da" letter-spacing="0.8">
+    IBM COLLABORATION  ·  EXPERIENTIAL LEARNING  ·  INDUSTRY CERTIFICATIONS  ·  CAREER PLACEMENTS
+  </text>
+
+  <!-- Bottom 3 Highlight Metric Cards -->
+  <rect x="60" y="312" width="164" height="44" rx="8" fill="#F8FAFC" stroke="#E0E0E0" stroke-width="1"/>
+  <text x="74" y="331" font-family="system-ui, sans-serif" font-size="11" font-weight="800" fill="#004d6d">IBM</text>
+  <text x="74" y="345" font-family="system-ui, sans-serif" font-size="8" fill="#475569">Industry-aligned curriculum</text>
+
+  <rect x="238" y="312" width="164" height="44" rx="8" fill="#F8FAFC" stroke="#E0E0E0" stroke-width="1"/>
+  <text x="252" y="331" font-family="system-ui, sans-serif" font-size="11" font-weight="800" fill="#00397A">20+ Sections</text>
+  <text x="252" y="345" font-family="system-ui, sans-serif" font-size="8" fill="#475569">Modular Next.js architecture</text>
+
+  <rect x="416" y="312" width="164" height="44" rx="8" fill="#F8FAFC" stroke="#E0E0E0" stroke-width="1"/>
+  <text x="430" y="331" font-family="system-ui, sans-serif" font-size="11" font-weight="800" fill="#4f7c52">AVIF / WebP</text>
+  <text x="430" y="345" font-family="system-ui, sans-serif" font-size="8" fill="#475569">Optimized responsive media</text>
+</svg>
