@@ -83,7 +83,7 @@ export default function Projects() {
       {/* Grid */}
       <div
         key={filterKey}
-        className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6 max-w-[1200px] mx-auto mb-[50px]"
+        className="grid grid-cols-1 md:grid-cols-3 gap-5 lg:gap-6 max-w-[1280px] mx-auto mb-[50px]"
       >
         {filtered.map((project, i) => (
           <ProjectCard key={project.id} project={project} index={i} />
@@ -223,7 +223,7 @@ function ProjectCard({ project, index }) {
         </div>
 
         {/* Always-visible action buttons */}
-        <div className="pt-4 mt-4 border-t border-[rgba(0,180,255,0.1)] flex items-center gap-2.5">
+        <div className="pt-4 mt-4 border-t border-[rgba(0,180,255,0.1)] flex flex-wrap items-center gap-2.5">
           {project.demo && (
             <a
               href={project.demo}
@@ -231,7 +231,7 @@ function ProjectCard({ project, index }) {
               rel="noopener noreferrer"
               onClick={(e) => e.stopPropagation()}
               className="flex-1 inline-flex items-center justify-center gap-2 min-h-[42px] px-3.5
-                         rounded-[10px] font-bold text-[0.8rem]
+                         rounded-[10px] font-bold text-[0.8rem] whitespace-nowrap
                          bg-gradient-to-br from-[#00c8ff] to-[#3b82f6] text-[#080d18]
                          hover:opacity-90 transition-all duration-200"
             >
@@ -246,7 +246,7 @@ function ProjectCard({ project, index }) {
               rel="noopener noreferrer"
               onClick={(e) => e.stopPropagation()}
               className={`${project.demo ? "" : "flex-1 "}inline-flex items-center justify-center gap-1.5 min-h-[42px] px-3.5
-                         rounded-[10px] font-semibold text-[0.8rem] bg-transparent
+                         rounded-[10px] font-semibold text-[0.8rem] whitespace-nowrap bg-transparent
                          border border-[rgba(0,180,255,0.2)] text-[#e2e8f0]
                          hover:border-[#00c8ff] hover:text-[#00c8ff] hover:bg-[rgba(0,200,255,0.06)]
                          transition-all duration-200`}
