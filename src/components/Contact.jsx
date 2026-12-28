@@ -1,12 +1,18 @@
 // ══════════════════════════════════════════
 // Contact Component
-// ── Form terhubung ke FormSubmit.co (Gmail)
+// ── Form terhubung ke Vercel Serverless API (/api/contact → Gmail SMTP)
 // ── Opsi kirim pesan langsung ke WhatsApp
 // ══════════════════════════════════════════
 
 import { useState, useEffect, useCallback } from 'react'
 import { profile }   from '../data'
 import { useFadeUp } from '../hooks/useFadeUp'
+
+const CONTACT_ENDPOINT =
+  typeof window !== 'undefined' &&
+  window.location.hostname === 'portfolio-argoo-dark-blue.vercel.app'
+    ? '/api/contact'
+    : 'https://portfolio-argoo-dark-blue.vercel.app/api/contact'
 
 // ── Toast notification ──
 function Toast({ type, message, onClose }) {
@@ -48,7 +54,7 @@ export default function Contact() {
   const form    = useFadeUp()
 
   const [formData, setFormData] = useState({
-    name: '', email: '', subject: '', message: ''
+    name: '', email: '', subject: '', message: '', website: ''
   })
   const [sending, setSending]   = useState(false)
   const [toast, setToast]       = useState({ type: '', message: '' })
@@ -62,41 +68,47 @@ export default function Contact() {
     e.preventDefault()
     setSending(true)
 
+    const controller = new AbortController()
+    const timeoutId = setTimeout(() => controller.abort(), 15000)
+
     try {
-      // 1. Kirim via FormSubmit AJAX ke email pemilik (Berfungsi 100% di GitHub Pages, Vercel, & Localhost)
-      const res = await fetch(`https://formsubmit.co/ajax/${profile.email}`, {
+      const res = await fetch(CONTACT_ENDPOINT, {
         method : 'POST',
         headers: {
           'Content-Type': 'application/json',
           'Accept': 'application/json'
         },
+        signal : controller.signal,
         body   : JSON.stringify({
-          name     : formData.name,
-          email    : formData.email,
-          _subject : `[Portfolio] ${formData.subject} — dari ${formData.name}`,
-          message  : formData.message,
-          _captcha : 'false',
-          _template: 'table'
+          name   : formData.name,
+          email  : formData.email,
+          subject: formData.subject,
+          message: formData.message,
+          website: formData.website,
         }),
       })
 
-      const data = await res.json()
+      const data = await res.json().catch(() => ({}))
 
-      if (res.ok && (data.success === 'true' || data.success === true)) {
-        setToast({ type: 'success', message: 'Pesan berhasil dikirim! Saya akan segera menghubungi kamu.' })
-        setFormData({ name: '', email: '', subject: '', message: '' })
+      if (res.ok && data.success) {
+        setToast({ type: 'success', message: 'Pesan berhasil dikirim ke inbox Gmail saya!' })
+        setFormData({ name: '', email: '', subject: '', message: '', website: '' })
         return
       }
 
-      throw new Error(data.message || 'Gagal mengirim pesan. Silakan coba lagi.')
+      throw new Error(data.error || 'Gagal mengirim pesan. Silakan coba lagi.')
 
     } catch (err) {
       console.error('Contact submit error:', err)
+      const isTimeout = err?.name === 'AbortError'
       setToast({
         type   : 'error',
-        message: 'Gagal mengirim otomatis. Silakan gunakan tombol WhatsApp atau hubungi langsung via email.',
+        message: isTimeout
+          ? 'Koneksi timeout. Silakan coba lagi atau gunakan tombol Chat WhatsApp.'
+          : (err?.message || 'Gagal mengirim pesan. Silakan gunakan tombol Chat WhatsApp atau email langsung.'),
       })
     } finally {
+      clearTimeout(timeoutId)
       setSending(false)
     }
   }
@@ -234,6 +246,17 @@ export default function Contact() {
             onSubmit={handleSubmit}
             className="bg-[#111827] border border-[rgba(0,180,255,0.12)] rounded-[24px] p-9"
           >
+            {/* Honeypot anti-spam */}
+            <input
+              type="text"
+              name="website"
+              value={formData.website}
+              onChange={handleChange}
+              tabIndex={-1}
+              autoComplete="off"
+              className="hidden"
+              aria-hidden="true"
+            />
             <div className="contact-form-row">
               <div>
                 <label htmlFor="contact-name" className="block text-[0.82rem] font-bold text-[#64748b]
