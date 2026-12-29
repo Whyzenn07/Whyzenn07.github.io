@@ -100,8 +100,8 @@ export default function Navbar() {
         {/* Hamburger → X Button */}
         <button
           onClick={() => setMobileOpen(o => !o)}
-          className={`flex md:hidden flex-col gap-[5px] bg-transparent border-none
-                      cursor-pointer p-2 rounded-lg hover:bg-[#111827]
+          className={`flex md:hidden flex-col items-center justify-center gap-[5px] min-w-[44px] min-h-[44px]
+                      bg-transparent border-none cursor-pointer p-2 rounded-lg hover:bg-[#111827]
                       transition-colors duration-200 ${mobileOpen ? 'ham-open' : ''}`}
           aria-label="Toggle menu"
           aria-expanded={mobileOpen}
@@ -116,6 +116,7 @@ export default function Navbar() {
       {mobileOpen && (
         <div
           className="mobile-menu-slide fixed top-[73px] left-0 right-0 z-[998]
+                     max-h-[calc(100dvh-73px)] overflow-y-auto
                      bg-[rgba(8,13,24,0.97)] backdrop-blur-xl
                      border-b border-[rgba(0,180,255,0.12)] px-6 pb-6 pt-4"
         >
@@ -124,7 +125,7 @@ export default function Navbar() {
               <li key={link.href}>
                 <button
                   onClick={() => scrollTo(link.href)}
-                  className={`flex items-center gap-2 w-full text-left px-4 py-3 rounded-[10px]
+                  className={`flex items-center gap-2 w-full min-h-[46px] text-left px-4 py-3 rounded-[10px]
                               font-semibold transition-all duration-200
                     ${active === link.href
                       ? 'bg-[#111827] text-[#e2e8f0]'
@@ -143,7 +144,7 @@ export default function Navbar() {
           <div className="mt-4 pt-4 border-t border-[rgba(0,180,255,0.1)]">
             <button
               onClick={() => scrollTo('contact')}
-              className="w-full font-bold text-sm py-3 rounded-xl text-[#080d18]
+              className="w-full min-h-[46px] font-bold text-sm py-3 rounded-xl text-[#080d18]
                          bg-gradient-to-br from-[#00c8ff] to-[#3b82f6]
                          hover:opacity-90 transition-all duration-200"
             >

@@ -142,7 +142,7 @@ export default function Contact() {
         </p>
       </div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-[60px] max-w-[1100px] mx-auto items-start">
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-[60px] max-w-[1100px] mx-auto items-start">
 
         {/* Info Kolom */}
         <div ref={info.ref} className={`fade-up ${info.visible ? 'visible' : ''}`}>
@@ -181,14 +181,14 @@ export default function Contact() {
                               transition-all duration-200">
                 {item.icon}
               </div>
-              <div>
+              <div className="min-w-0">
                 <div className="text-[0.72rem] text-[#64748b] font-bold uppercase tracking-[0.06em]">
                   {item.label}
                 </div>
                 {item.href
                   ? <a href={item.href} target={item.href.startsWith('http') ? '_blank' : undefined}
                        rel="noreferrer"
-                       className="text-[0.92rem] font-semibold text-[#e2e8f0]
+                       className="text-[0.92rem] font-semibold text-[#e2e8f0] break-all sm:break-normal
                                   hover:text-[#00c8ff] transition-colors duration-200">
                       {item.val}
                     </a>
@@ -244,7 +244,7 @@ export default function Contact() {
         <div ref={form.ref} className={`fade-up delay-1 ${form.visible ? 'visible' : ''}`}>
           <form
             onSubmit={handleSubmit}
-            className="bg-[#111827] border border-[rgba(0,180,255,0.12)] rounded-[24px] p-9"
+            className="bg-[#111827] border border-[rgba(0,180,255,0.12)] rounded-[24px] p-5 sm:p-8 lg:p-9"
           >
             {/* Honeypot anti-spam */}
             <input
@@ -321,7 +321,7 @@ export default function Contact() {
               <button
                 type="submit"
                 disabled={sending}
-                className="flex-1 inline-flex items-center justify-center gap-2
+                className="flex-1 inline-flex items-center justify-center gap-2 min-h-[48px]
                            font-bold text-[0.95rem] py-[14px] px-6 rounded-[14px]
                            bg-gradient-to-br from-[#00c8ff] to-[#3b82f6] text-[#080d18]
                            hover:-translate-y-0.5 hover:shadow-[0_8px_30px_rgba(0,200,255,0.3)]
@@ -345,7 +345,7 @@ export default function Contact() {
               <button
                 type="button"
                 onClick={handleWhatsAppDirect}
-                className="inline-flex items-center justify-center gap-2
+                className="inline-flex items-center justify-center gap-2 min-h-[48px]
                            font-bold text-[0.95rem] py-[14px] px-6 rounded-[14px]
                            bg-[#1a2e22] text-[#22c55e] border border-[rgba(34,197,94,0.35)]
                            hover:bg-[#22c55e] hover:text-[#080d18] hover:-translate-y-0.5

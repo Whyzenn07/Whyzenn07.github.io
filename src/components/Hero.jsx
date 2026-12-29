@@ -49,12 +49,31 @@ export default function Hero() {
       {/* ── Hero Section ── */}
       <section
         id="home"
-      className="relative min-h-screen flex flex-col justify-center overflow-hidden z-[1] section-pad"
+        className="relative min-h-[100dvh] flex flex-col justify-center overflow-hidden z-[1] section-pad"
         style={{ paddingTop: 'clamp(100px, 15vw, 140px)', paddingBottom: 'clamp(50px, 8vw, 80px)' }}
       >
-        <div className="flex flex-col lg:flex-row items-center gap-16 max-w-[1200px]">
+        <div className="flex flex-col lg:flex-row items-center gap-10 lg:gap-16 max-w-[1200px] w-full mx-auto">
           {/* ── LEFT: Text Content ── */}
-          <div className="flex-1 flex flex-col animate-[fadeUp_0.6s_ease_both]">
+          <div className="flex-1 w-full flex flex-col animate-[fadeUp_0.6s_ease_both]">
+            {/* Mobile-only avatar & availability strip */}
+            <div className="flex lg:hidden items-center gap-4 mb-5">
+              <div className="relative w-[72px] h-[72px] flex-shrink-0">
+                <div className="hero-photo-ring" />
+                <div className="absolute inset-[3px] rounded-full z-[2] overflow-hidden bg-[#080d18]">
+                  <img
+                    src={wahyuPhoto}
+                    alt={profile.name}
+                    className="w-full h-full object-cover object-top"
+                  />
+                </div>
+              </div>
+              <div className="inline-flex items-center gap-[6px] bg-[#111827] border border-[rgba(34,197,94,0.35)]
+                              rounded-[20px] px-3 py-1.5 text-[0.74rem] font-bold text-[#22c55e] whitespace-nowrap">
+                <div className="badge-dot" />
+                Available for work
+              </div>
+            </div>
+
             {/* Greeting */}
             <div className="flex items-center gap-2 font-mono text-[0.95rem] text-[#00c8ff] mb-5">
               <span className="w-2 h-2 rounded-full bg-[#00c8ff]" />
@@ -78,10 +97,10 @@ export default function Hero() {
             </p>
 
             {/* CTA Buttons */}
-            <div className="flex gap-[14px] flex-wrap mb-12">
+            <div className="flex gap-[14px] flex-wrap mb-10 lg:mb-12">
               <button
                 onClick={() => scrollTo("projects")}
-                className="inline-flex items-center gap-2 font-bold text-[0.95rem] px-7 py-[14px] rounded-[14px]
+                className="inline-flex items-center justify-center gap-2 min-h-[46px] w-full sm:w-auto font-bold text-[0.95rem] px-7 py-[14px] rounded-[14px]
                            bg-gradient-to-br from-[#00c8ff] to-[#3b82f6] text-[#080d18]
                            hover:-translate-y-0.5 hover:shadow-[0_8px_30px_rgba(0,200,255,0.3)]
                            transition-all duration-200"
@@ -92,7 +111,7 @@ export default function Hero() {
 
               <button
                 onClick={() => scrollTo("contact")}
-                className="inline-flex items-center gap-2 font-bold text-[0.95rem] px-7 py-[14px] rounded-[14px]
+                className="inline-flex items-center justify-center gap-2 min-h-[46px] w-full sm:w-auto font-bold text-[0.95rem] px-7 py-[14px] rounded-[14px]
                            bg-transparent text-[#e2e8f0] border-[1.5px] border-[rgba(0,180,255,0.12)]
                            hover:border-[#00c8ff] hover:bg-[rgba(0,200,255,0.06)]
                            transition-all duration-200"
@@ -130,7 +149,7 @@ export default function Hero() {
                 href={profile.cvLink}
                 target="_blank"
                 rel="noreferrer"
-                className="flex items-center gap-2 text-[#64748b] text-[0.9rem] font-semibold
+                className="inline-flex items-center gap-2 min-h-[44px] px-2 text-[#64748b] text-[0.9rem] font-semibold
                             hover:text-[#00c8ff] transition-colors duration-200"
               >
                 <DownloadIcon />

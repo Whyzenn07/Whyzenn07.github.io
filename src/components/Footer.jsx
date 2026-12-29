@@ -20,7 +20,7 @@ export default function Footer() {
       style={{ background: "#080d18", padding: "60px clamp(16px, 5vw, 60px) 28px" }}
     >
       <div
-        className="grid grid-cols-1 md:grid-cols-[1.8fr_1fr_1fr] gap-[60px] pb-10
+        className="grid grid-cols-1 md:grid-cols-[1.8fr_1fr_1fr] gap-10 md:gap-[60px] pb-10
                       border-b border-[rgba(0,180,255,0.12)] mb-7 max-w-[1200px] mx-auto"
       >
         {/* Brand */}
@@ -65,7 +65,7 @@ export default function Footer() {
                 target="_blank"
                 rel="noreferrer"
                 title={s.title}
-                className="w-10 h-10 flex items-center justify-center rounded-xl
+                className="w-11 h-11 flex items-center justify-center rounded-xl
                            border-[1.5px] border-[rgba(0,180,255,0.12)] text-[#64748b]
                            hover:border-[#00c8ff] hover:text-[#00c8ff] hover:-translate-y-[3px]
                            hover:shadow-[0_6px_20px_rgba(0,200,255,0.15)]
@@ -85,12 +85,12 @@ export default function Footer() {
           <h5 className="font-bold text-[0.9rem] mb-[18px] text-[#e2e8f0]">
             Quick Links
           </h5>
-          <ul className="list-none space-y-[10px]">
+          <ul className="list-none space-y-[4px]">
             {navLinks.map((link) => (
               <li key={link.href}>
                 <button
                   onClick={() => scrollTo(link.href)}
-                  className="text-[#64748b] text-[0.88rem] hover:text-[#00c8ff]
+                  className="text-[#64748b] text-[0.88rem] py-1.5 hover:text-[#00c8ff]
                              hover:translate-x-1 transition-all duration-200 flex items-center gap-1"
                 >
                   <span className="text-[#00c8ff] opacity-0 hover-show">›</span>
@@ -109,10 +109,10 @@ export default function Footer() {
           <h5 className="font-bold text-[0.9rem] mb-[18px] text-[#e2e8f0]">
             Get In Touch
           </h5>
-          <div className="space-y-[12px]">
+          <div className="space-y-[4px]">
             <a
               href={`mailto:${profile.email}`}
-              className="flex items-center gap-2 text-[#64748b] text-[0.85rem]
+              className="flex items-center gap-2 py-1.5 text-[#64748b] text-[0.85rem] break-all sm:break-normal
                          hover:text-[#00c8ff] transition-colors duration-200"
             >
               <EmailIcon />
@@ -122,7 +122,7 @@ export default function Footer() {
               href={profile.locationMapUrl}
               target="_blank"
               rel="noreferrer"
-              className="flex items-center gap-2 text-[#64748b] text-[0.85rem]
+              className="flex items-center gap-2 py-1.5 text-[#64748b] text-[0.85rem]
                          hover:text-[#00c8ff] transition-colors duration-200"
             >
               <LocationSm />
@@ -140,7 +140,7 @@ export default function Footer() {
 
       {/* Bottom */}
       <div
-        className="flex flex-col md:flex-row justify-between items-center
+        className="flex flex-col md:flex-row justify-between items-center text-center md:text-left
                       text-[#64748b] text-[0.8rem] max-w-[1200px] mx-auto gap-2"
       >
         <span>© 2026 {profile.name}. All rights reserved.</span>

@@ -57,7 +57,7 @@ export default function About() {
           </div>
 
           {/* Floating: Experience */}
-          <div className="float-card-1 absolute bottom-7 -right-6
+          <div className="float-card-1 absolute bottom-7 right-2 sm:-right-4 lg:-right-6
                           bg-[#111827] border border-[rgba(0,180,255,0.18)]
                           rounded-[16px] px-[18px] py-[14px]
                           shadow-[0_8px_32px_rgba(0,0,0,0.5),0_0_0_1px_rgba(0,200,255,0.05)]
@@ -67,7 +67,7 @@ export default function About() {
           </div>
 
           {/* Floating: Projects */}
-          <div className="float-card-2 absolute top-7 -right-6
+          <div className="float-card-2 absolute top-7 right-2 sm:-right-4 lg:-right-6
                           bg-[#111827] border border-[rgba(0,180,255,0.18)]
                           rounded-[16px] px-[18px] py-[14px]
                           shadow-[0_8px_32px_rgba(0,0,0,0.5),0_0_0_1px_rgba(0,200,255,0.05)]">
@@ -129,7 +129,7 @@ export default function About() {
           {/* Action Buttons */}
           <div className="flex gap-[14px] flex-wrap">
             <button onClick={() => scrollTo('projects')}
-                    className="inline-flex items-center gap-2 font-bold text-[0.95rem] px-7 py-[14px]
+                    className="inline-flex items-center justify-center gap-2 min-h-[46px] w-full sm:w-auto font-bold text-[0.95rem] px-7 py-[14px]
                                rounded-[14px] bg-gradient-to-br from-[#00c8ff] to-[#3b82f6] text-[#080d18]
                                hover:-translate-y-0.5 hover:shadow-[0_8px_30px_rgba(0,200,255,0.3)]
                                transition-all duration-200">
@@ -139,7 +139,7 @@ export default function About() {
             <a href={profile.cvLink}
                target="_blank"
                rel="noreferrer"
-               className="inline-flex items-center gap-2 font-bold text-[0.95rem] px-7 py-[14px]
+               className="inline-flex items-center justify-center gap-2 min-h-[46px] w-full sm:w-auto font-bold text-[0.95rem] px-7 py-[14px]
                           rounded-[14px] bg-transparent text-[#e2e8f0]
                           border-[1.5px] border-[rgba(0,180,255,0.12)]
                           hover:border-[#00c8ff] hover:bg-[rgba(0,200,255,0.06)]

@@ -69,7 +69,7 @@ export default function Projects() {
             role="tab"
             aria-selected={active === f.key}
             onClick={() => handleFilter(f.key)}
-            className={`px-5 min-h-[42px] rounded-[20px] text-[0.85rem] font-semibold border
+            className={`px-5 min-h-[44px] rounded-[20px] text-[0.85rem] font-semibold border
                         transition-all duration-200
               ${active === f.key
                 ? "bg-gradient-to-br from-[#00c8ff] to-[#3b82f6] text-[#080d18] border-transparent shadow-[0_4px_20px_rgba(0,200,255,0.25)]"
@@ -97,7 +97,7 @@ export default function Projects() {
           href={profile.github}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex items-center gap-2 font-bold text-[0.95rem] px-7 py-[14px]
+          className="inline-flex items-center justify-center gap-2 min-h-[46px] w-full sm:w-auto font-bold text-[0.95rem] px-7 py-[14px]
                      rounded-[14px] bg-transparent text-[#e2e8f0]
                      border-[1.5px] border-[rgba(0,180,255,0.12)]
                      hover:border-[#00c8ff] hover:bg-[rgba(0,200,255,0.06)]
@@ -231,7 +231,7 @@ function ProjectCard({ project, index }) {
               target="_blank"
               rel="noopener noreferrer"
               onClick={(e) => e.stopPropagation()}
-              className="flex-1 inline-flex items-center justify-center gap-2 min-h-[42px] px-3.5
+              className="flex-1 inline-flex items-center justify-center gap-2 min-h-[44px] px-3.5
                          rounded-[10px] font-bold text-[0.8rem] whitespace-nowrap
                          bg-gradient-to-br from-[#00c8ff] to-[#3b82f6] text-[#080d18]
                          hover:opacity-90 transition-all duration-200"
@@ -246,7 +246,7 @@ function ProjectCard({ project, index }) {
               target="_blank"
               rel="noopener noreferrer"
               onClick={(e) => e.stopPropagation()}
-              className={`${project.demo ? "" : "flex-1 "}inline-flex items-center justify-center gap-1.5 min-h-[42px] px-3.5
+              className={`${project.demo ? "" : "flex-1 "}inline-flex items-center justify-center gap-1.5 min-h-[44px] px-3.5
                          rounded-[10px] font-semibold text-[0.8rem] whitespace-nowrap bg-transparent
                          border border-[rgba(0,180,255,0.2)] text-[#e2e8f0]
                          hover:border-[#00c8ff] hover:text-[#00c8ff] hover:bg-[rgba(0,200,255,0.06)]
