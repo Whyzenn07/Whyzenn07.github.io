@@ -1,0 +1,138 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" width="640" height="400" role="img" aria-label="Wazuh SIEM SOC Threat Intelligence and ISO 27001 Dashboard preview">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#050b16"/>
+      <stop offset="55%" stop-color="#0a162b"/>
+      <stop offset="100%" stop-color="#0d2240"/>
+    </linearGradient>
+    <linearGradient id="cyanBar" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#00c8ff"/>
+      <stop offset="100%" stop-color="#3b82f6"/>
+    </linearGradient>
+    <linearGradient id="amberBar" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#f59e0b"/>
+      <stop offset="100%" stop-color="#fbbf24"/>
+    </linearGradient>
+    <linearGradient id="orangeBar" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#f97316"/>
+      <stop offset="100%" stop-color="#ef4444"/>
+    </linearGradient>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M 32 0 L 0 0 0 32" fill="none" stroke="rgba(0,200,255,0.06)" stroke-width="1"/>
+    </pattern>
+    <radialGradient id="glow" cx="80%" cy="18%" r="48%">
+      <stop offset="0%" stop-color="#00c8ff" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#00c8ff" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <!-- Background -->
+  <rect width="640" height="400" fill="url(#bg)"/>
+  <rect width="640" height="400" fill="url(#grid)"/>
+  <rect width="640" height="400" fill="url(#glow)"/>
+
+  <!-- Dashboard Frame -->
+  <rect x="24" y="24" width="592" height="352" rx="14" fill="#0b1324" fill-opacity="0.92" stroke="rgba(0,200,255,0.22)" stroke-width="1.2"/>
+
+  <!-- Top Bar (keep top-left clear for card Live Demo badge) -->
+  <rect x="24" y="24" width="592" height="46" rx="14" fill="#101b32"/>
+  <rect x="24" y="56" width="592" height="14" fill="#101b32"/>
+  <line x1="24" y1="70" x2="616" y2="70" stroke="rgba(0,200,255,0.16)" stroke-width="1"/>
+
+  <!-- Shield + Title aligned to avoid top-left pill overlap -->
+  <g transform="translate(152,36)">
+    <path d="M11 1 L20 4.5 V11 C20 16.5 16 20.5 11 22 C6 20.5 2 16.5 2 11 V4.5 Z" fill="rgba(0,200,255,0.12)" stroke="#00c8ff" stroke-width="1.5"/>
+    <path d="M7.5 11.5 L10 14 L15 8.5" fill="none" stroke="#00c8ff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="28" y="15" fill="#f8fafc" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12.5" font-weight="700" letter-spacing="0.6">WAZUH SIEM · SOC LAB</text>
+  </g>
+  <rect x="498" y="38" width="98" height="22" rx="11" fill="rgba(16,185,129,0.14)" stroke="rgba(16,185,129,0.38)" stroke-width="1"/>
+  <circle cx="513" cy="49" r="3.5" fill="#22c55e"/>
+  <text x="522" y="53" fill="#4ade80" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" font-weight="700">ISO 27001</text>
+
+  <!-- KPI Tiles -->
+  <g>
+    <!-- Tile 1 -->
+    <rect x="42" y="88" width="178" height="68" rx="10" fill="#111d36" stroke="rgba(0,200,255,0.22)" stroke-width="1"/>
+    <text x="56" y="109" fill="#94a3b8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.5" letter-spacing="0.6">CORRELATED EVENTS</text>
+    <text x="56" y="136" fill="#00c8ff" font-family="system-ui, -apple-system, sans-serif" font-size="22" font-weight="800">1,169,325</text>
+    <text x="56" y="149" fill="#64748b" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="8.5">11 Agents + 1 Syslog</text>
+
+    <!-- Tile 2 -->
+    <rect x="231" y="88" width="178" height="68" rx="10" fill="#111d36" stroke="rgba(239,68,68,0.38)" stroke-width="1"/>
+    <text x="245" y="109" fill="#94a3b8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.5" letter-spacing="0.6">LV15 · SEVERE</text>
+    <text x="245" y="136" fill="#f87171" font-family="system-ui, -apple-system, sans-serif" font-size="22" font-weight="800">11</text>
+    <text x="245" y="149" fill="#64748b" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="8.5">Shellshock RCE blocked</text>
+
+    <!-- Tile 3 -->
+    <rect x="420" y="88" width="178" height="68" rx="10" fill="#111d36" stroke="rgba(249,115,22,0.38)" stroke-width="1"/>
+    <text x="434" y="109" fill="#94a3b8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.5" letter-spacing="0.6">LV12 · CRITICAL</text>
+    <text x="434" y="136" fill="#fb923c" font-family="system-ui, -apple-system, sans-serif" font-size="22" font-weight="800">975</text>
+    <text x="434" y="149" fill="#64748b" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="8.5">967 .env / .git probes</text>
+  </g>
+
+  <!-- Alert Feed Panel -->
+  <rect x="42" y="172" width="356" height="148" rx="10" fill="#0d172b" stroke="rgba(0,200,255,0.16)" stroke-width="1"/>
+  <text x="56" y="193" fill="#e2e8f0" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" font-weight="700">DETECTION ALERTS (SANITIZED)</text>
+
+  <!-- Row 1 -->
+  <rect x="54" y="204" width="332" height="31" rx="6" fill="#121f38" stroke="rgba(239,68,68,0.28)" stroke-width="0.9"/>
+  <rect x="62" y="212" width="42" height="15" rx="4" fill="rgba(239,68,68,0.2)"/>
+  <text x="83" y="222.5" text-anchor="middle" fill="#fca5a5" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9" font-weight="700">LV15</text>
+  <text x="112" y="223" fill="#f1f5f9" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.8">31153 · CVE-2014-6271 Shellshock</text>
+  <text x="376" y="223" text-anchor="end" fill="#f87171" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.5" font-weight="700">11</text>
+
+  <!-- Row 2 -->
+  <rect x="54" y="242" width="332" height="31" rx="6" fill="#121f38" stroke="rgba(249,115,22,0.28)" stroke-width="0.9"/>
+  <rect x="62" y="250" width="42" height="15" rx="4" fill="rgba(249,115,22,0.2)"/>
+  <text x="83" y="260.5" text-anchor="middle" fill="#fdba74" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9" font-weight="700">LV12</text>
+  <text x="112" y="261" fill="#f1f5f9" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.8">100095 · .env / .git Scraping</text>
+  <text x="376" y="261" text-anchor="end" fill="#fb923c" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.5" font-weight="700">967</text>
+
+  <!-- Row 3 -->
+  <rect x="54" y="280" width="332" height="31" rx="6" fill="#121f38" stroke="rgba(249,115,22,0.24)" stroke-width="0.9"/>
+  <rect x="62" y="288" width="42" height="15" rx="4" fill="rgba(249,115,22,0.2)"/>
+  <text x="83" y="298.5" text-anchor="middle" fill="#fdba74" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9" font-weight="700">LV12</text>
+  <text x="112" y="299" fill="#f1f5f9" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.8">100050 · Impossible Travel</text>
+  <text x="376" y="299" text-anchor="end" fill="#38bdf8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9" font-weight="600">GEO</text>
+
+  <!-- Right Panel: Attack Vector Bars -->
+  <rect x="410" y="172" width="188" height="148" rx="10" fill="#0d172b" stroke="rgba(0,200,255,0.16)" stroke-width="1"/>
+  <text x="424" y="193" fill="#e2e8f0" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" font-weight="700">TOP VECTORS</text>
+
+  <text x="424" y="216" fill="#cbd5e1" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9">Rule 31151 · Fuzzing</text>
+  <text x="584" y="216" text-anchor="end" fill="#fbbf24" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9">14.3k</text>
+  <rect x="424" y="222" width="160" height="8" rx="4" fill="#060b16"/>
+  <rect x="424" y="222" width="152" height="8" rx="4" fill="url(#amberBar)"/>
+
+  <text x="424" y="249" fill="#cbd5e1" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9">Rule 60204 · Brute-Force</text>
+  <text x="584" y="249" text-anchor="end" fill="#fb923c" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9">10.6k</text>
+  <rect x="424" y="255" width="160" height="8" rx="4" fill="#060b16"/>
+  <rect x="424" y="255" width="114" height="8" rx="4" fill="url(#orangeBar)"/>
+
+  <text x="424" y="282" fill="#cbd5e1" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9">100049–95 · Custom XML</text>
+  <text x="584" y="282" text-anchor="end" fill="#00c8ff" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9">18 rules</text>
+  <rect x="424" y="288" width="160" height="8" rx="4" fill="#060b16"/>
+  <rect x="424" y="288" width="84" height="8" rx="4" fill="url(#cyanBar)"/>
+
+  <!-- Bottom MITRE ATT&CK Pills -->
+  <text x="42" y="349" fill="#64748b" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.5" font-weight="700">MITRE ATT&amp;CK</text>
+  <g font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.5" font-weight="600">
+    <rect x="128" y="335" width="54" height="21" rx="5" fill="rgba(0,200,255,0.1)" stroke="rgba(0,200,255,0.3)"/>
+    <text x="155" y="349" text-anchor="middle" fill="#38bdf8">T1190</text>
+
+    <rect x="190" y="335" width="74" height="21" rx="5" fill="rgba(0,200,255,0.1)" stroke="rgba(0,200,255,0.3)"/>
+    <text x="227" y="349" text-anchor="middle" fill="#38bdf8">T1595.002</text>
+
+    <rect x="272" y="335" width="74" height="21" rx="5" fill="rgba(0,200,255,0.1)" stroke="rgba(0,200,255,0.3)"/>
+    <text x="309" y="349" text-anchor="middle" fill="#38bdf8">T1552.001</text>
+
+    <rect x="354" y="335" width="74" height="21" rx="5" fill="rgba(0,200,255,0.1)" stroke="rgba(0,200,255,0.3)"/>
+    <text x="391" y="349" text-anchor="middle" fill="#38bdf8">T1078.002</text>
+
+    <rect x="436" y="335" width="74" height="21" rx="5" fill="rgba(0,200,255,0.1)" stroke="rgba(0,200,255,0.3)"/>
+    <text x="473" y="349" text-anchor="middle" fill="#38bdf8">T1110.001</text>
+
+    <rect x="518" y="335" width="54" height="21" rx="5" fill="rgba(0,200,255,0.1)" stroke="rgba(0,200,255,0.3)"/>
+    <text x="545" y="349" text-anchor="middle" fill="#38bdf8">T1499</text>
+  </g>
+</svg>

@@ -18,6 +18,7 @@ const FILTERS = [
   { key: "fullstack", label: "Full Stack" },
   { key: "frontend",  label: "Frontend" },
   { key: "ai-data",   label: "AI & Data" },
+  { key: "security",  label: "Cyber Security" },
 ];
 
 export default function Projects() {
@@ -83,7 +84,7 @@ export default function Projects() {
       {/* Grid */}
       <div
         key={filterKey}
-        className="grid grid-cols-1 md:grid-cols-3 gap-5 lg:gap-6 max-w-[1280px] mx-auto mb-[50px]"
+        className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-[1160px] mx-auto mb-[50px]"
       >
         {filtered.map((project, i) => (
           <ProjectCard key={project.id} project={project} index={i} />
@@ -146,7 +147,7 @@ function ProjectCard({ project, index }) {
     >
       {/* Thumbnail */}
       <div
-        className={`relative h-[196px] flex items-center justify-center
+        className={`relative h-[220px] md:h-[240px] flex items-center justify-center
                     bg-gradient-to-br ${project.gradient}
                     border-b border-[rgba(0,180,255,0.12)] overflow-hidden`}
       >

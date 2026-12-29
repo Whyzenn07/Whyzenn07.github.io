@@ -12,6 +12,7 @@ import malwareMlSvg        from "../assets/projects/malware-ml.svg";
 import rfmAnalyticsSvg     from "../assets/projects/rfm-analytics.svg";
 import cosanKopiSvg        from "../assets/projects/cosan-kopi.svg";
 import skipsUniSvg         from "../assets/projects/skips-uni.svg";
+import wazuhSocSvg         from "../assets/projects/wazuh-soc.svg";
 
 export const profile = {
   name: "Wahyu Argo Mulyo",
@@ -42,9 +43,9 @@ export const profile = {
 };
 
 export const stats = [
-  { icon: "code",   value: 1, suffix: "+", label: "Year Experience" },
-  { icon: "rocket", value: 9, suffix: "",  label: "Verified Projects" },
-  { icon: "globe",  value: 7, suffix: "",  label: "Live Demos Ready" },
+  { icon: "code",   value: 1,  suffix: "+", label: "Year Experience" },
+  { icon: "rocket", value: 10, suffix: "",  label: "Verified Projects" },
+  { icon: "globe",  value: 8,  suffix: "",  label: "Live Demos Ready" },
 ];
 
 export const projects = [
@@ -120,8 +121,8 @@ export const projects = [
   },
   {
     id: 6,
-    categories: ["ai-data"],
-    label: "Machine Learning",
+    categories: ["security", "ai-data"],
+    label: "Machine Learning · Security",
     title: "Malware Detection ML System",
     desc: "Sistem intelijen deteksi dan klasifikasi malware berbasis Machine Learning menggunakan komparasi algoritma Naive Bayes dan Support Vector Machine (SVM).",
     tech: ["Python", "Scikit-Learn", "SVM", "Naive Bayes", "Security"],
@@ -171,6 +172,20 @@ export const projects = [
     demoLabel: "Coba Live Demo",
     featured: false,
     gradient: "from-[#071c29] to-[#004d6d]",
+  },
+  {
+    id: 10,
+    categories: ["security"],
+    label: "Cyber Security · SOC & Compliance",
+    title: "Wazuh SIEM — SOC Threat Detection & ISO 27001 Lab",
+    desc: "Lab SOC teranonimisasi (1,16M+ event): 18 rule XML kustom (100049–100095), 11 decoder log, pemetaan MITRE ATT&CK, matriks kepatuhan ISO/IEC 27001:2022, dan dashboard interaktif.",
+    tech: ["Wazuh SIEM", "MITRE ATT&CK", "ISO 27001", "XML Rules", "Linux", "React"],
+    image: wazuhSocSvg,
+    github: "https://github.com/Whyzenn07/wazuh-soc-threat-intel-lab",
+    demo: "https://wazuh-soc-threat-intel-lab.vercel.app",
+    demoLabel: "Coba Live Demo",
+    featured: true,
+    gradient: "from-[#061326] to-[#0f294a]",
   },
 ];
 
