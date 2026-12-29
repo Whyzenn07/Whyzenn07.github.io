@@ -92,7 +92,7 @@ export default function Hero() {
             </div>
 
             {/* Description */}
-            <p className="text-[1rem] text-[#64748b] leading-[1.8] max-w-[520px] mb-10">
+            <p className="text-[1rem] text-[#94a3b8] leading-[1.8] max-w-[520px] mb-10">
               {profile.bio[0]}
             </p>
 
@@ -126,8 +126,9 @@ export default function Hero() {
                 href={profile.github}
                 target="_blank"
                 rel="noreferrer"
+                aria-label="GitHub Profile"
                 className="w-11 h-11 flex items-center justify-center rounded-xl
-                            border-[1.5px] border-[rgba(0,180,255,0.12)] text-[#64748b]
+                            border-[1.5px] border-[rgba(0,180,255,0.12)] text-[#94a3b8]
                             hover:border-[#00c8ff] hover:text-[#00c8ff] hover:-translate-y-0.5
                             transition-all duration-200"
               >
@@ -137,8 +138,9 @@ export default function Hero() {
                 href={profile.linkedin}
                 target="_blank"
                 rel="noreferrer"
+                aria-label="LinkedIn Profile"
                 className="w-11 h-11 flex items-center justify-center rounded-xl
-                            border-[1.5px] border-[rgba(0,180,255,0.12)] text-[#64748b]
+                            border-[1.5px] border-[rgba(0,180,255,0.12)] text-[#94a3b8]
                             hover:border-[#00c8ff] hover:text-[#00c8ff] hover:-translate-y-0.5
                             transition-all duration-200"
               >
@@ -149,7 +151,7 @@ export default function Hero() {
                 href={profile.cvLink}
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex items-center gap-2 min-h-[44px] px-2 text-[#64748b] text-[0.9rem] font-semibold
+                className="inline-flex items-center gap-2 min-h-[44px] px-2 text-[#94a3b8] text-[0.9rem] font-semibold
                             hover:text-[#00c8ff] transition-colors duration-200"
               >
                 <DownloadIcon />

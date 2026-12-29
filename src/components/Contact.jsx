@@ -137,7 +137,7 @@ export default function Contact() {
         <h2 className="text-[clamp(2rem,4vw,2.8rem)] font-extrabold text-white tracking-[-1px] mb-[14px]">
           Let's Work <span className="text-grad">Together</span>
         </h2>
-        <p className="text-[#64748b] text-[1rem] max-w-[500px] mx-auto leading-[1.7]">
+        <p className="text-[#94a3b8] text-[1rem] max-w-[500px] mx-auto leading-[1.7]">
           Punya proyek keren? Saya siap membantu mewujudkannya!
         </p>
       </div>
@@ -147,7 +147,7 @@ export default function Contact() {
         {/* Info Kolom */}
         <div ref={info.ref} className={`fade-up ${info.visible ? 'visible' : ''}`}>
           <h3 className="text-[1.5rem] font-extrabold text-white mb-[14px]">Hubungi Saya</h3>
-          <p className="text-[#64748b] text-[0.95rem] leading-[1.8] mb-8">
+          <p className="text-[#94a3b8] text-[0.95rem] leading-[1.8] mb-8">
             Saya terbuka untuk peluang freelance, kolaborasi proyek, maupun full-time.
             Jangan ragu untuk menghubungi saya!
           </p>
@@ -182,7 +182,7 @@ export default function Contact() {
                 {item.icon}
               </div>
               <div className="min-w-0">
-                <div className="text-[0.72rem] text-[#64748b] font-bold uppercase tracking-[0.06em]">
+                <div className="text-[0.72rem] text-[#94a3b8] font-bold uppercase tracking-[0.06em]">
                   {item.label}
                 </div>
                 {item.href
@@ -222,7 +222,7 @@ export default function Contact() {
             <div className="badge-dot flex-shrink-0" />
             <div>
               <div className="text-[0.85rem] font-bold text-[#22c55e]">Open to Work</div>
-              <div className="text-[0.78rem] text-[#64748b]">
+              <div className="text-[0.78rem] text-[#94a3b8]">
                 Tersedia untuk freelance & full-time — respons dalam 24 jam
               </div>
             </div>
@@ -232,7 +232,7 @@ export default function Contact() {
           <div className="mt-4 p-4 bg-[#111827] border border-[rgba(0,180,255,0.12)]
                           rounded-[14px] flex items-start gap-3">
             <svg className="w-4 h-4 text-[#00c8ff] flex-shrink-0 mt-[3px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><polyline points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
-            <p className="text-[0.78rem] text-[#64748b] leading-[1.6]">
+            <p className="text-[0.78rem] text-[#94a3b8] leading-[1.6]">
               Form akan mengirim pesan otomatis ke{' '}
               <span className="text-[#00c8ff] font-semibold">Gmail</span> saya, atau klik tombol{' '}
               <span className="text-[#22c55e] font-semibold">Chat WhatsApp</span> untuk langsung terhubung ke WhatsApp.
@@ -358,7 +358,7 @@ export default function Contact() {
               </button>
             </div>
 
-            <p className="text-center text-[0.74rem] text-[#475569] mt-4">
+            <p className="text-center text-[0.8rem] text-[#94a3b8] mt-4">
               Atau email langsung ke{' '}
               <a href={`mailto:${profile.email}`}
                  className="text-[#00c8ff] hover:underline transition-colors duration-200">

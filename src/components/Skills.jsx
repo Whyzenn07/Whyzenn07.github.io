@@ -70,7 +70,7 @@ export default function Skills() {
         <h2 className="text-[clamp(2rem,4vw,2.8rem)] font-extrabold text-white tracking-[-1px] mb-[14px]">
           My <span className="text-grad">Skills</span>
         </h2>
-        <p className="text-[#64748b] text-[1rem] max-w-[500px] mx-auto leading-[1.7]">
+        <p className="text-[#94a3b8] text-[1rem] max-w-[500px] mx-auto leading-[1.7]">
           Teknologi dan tools yang saya gunakan untuk membangun produk digital.
         </p>
       </div>
@@ -128,7 +128,7 @@ export default function Skills() {
               <div className="text-[0.88rem] font-bold text-[#e2e8f0] mb-1">
                 Selalu Belajar Hal Baru
               </div>
-              <div className="text-[0.8rem] text-[#64748b] leading-[1.6]">
+              <div className="text-[0.8rem] text-[#94a3b8] leading-[1.6]">
                 Aktif mengikuti perkembangan teknologi terbaru, dari AI integration
                 hingga cloud architecture &amp; DevOps practices.
               </div>

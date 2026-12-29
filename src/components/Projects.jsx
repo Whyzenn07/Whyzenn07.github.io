@@ -56,7 +56,7 @@ export default function Projects() {
         <h2 className="text-[clamp(2rem,4vw,2.8rem)] font-extrabold text-white tracking-[-1px] mb-[14px]">
           Featured <span className="text-grad">Projects</span>
         </h2>
-        <p className="text-[#64748b] text-[1rem] max-w-[540px] mx-auto leading-[1.7]">
+        <p className="text-[#94a3b8] text-[1rem] max-w-[540px] mx-auto leading-[1.7]">
           Koleksi proyek terverifikasi yang dapat langsung dikunjungi — mulai dari live demo aplikasi web hingga repositori open-source di GitHub.
         </p>
       </div>
@@ -73,7 +73,7 @@ export default function Projects() {
                         transition-all duration-200
               ${active === f.key
                 ? "bg-gradient-to-br from-[#00c8ff] to-[#3b82f6] text-[#080d18] border-transparent shadow-[0_4px_20px_rgba(0,200,255,0.25)]"
-                : "bg-[#111827] border-[rgba(0,180,255,0.12)] text-[#64748b] hover:text-[#e2e8f0] hover:border-[rgba(0,200,255,0.3)]"
+                : "bg-[#111827] border-[rgba(0,180,255,0.12)] text-[#94a3b8] hover:text-[#e2e8f0] hover:border-[rgba(0,200,255,0.3)]"
               }`}
           >
             {f.label}
@@ -205,7 +205,7 @@ function ProjectCard({ project, index }) {
                        group-hover:text-grad transition-all duration-300">
           {project.title}
         </h3>
-        <p className="text-[#64748b] text-[0.84rem] leading-[1.6] mb-4 flex-1">
+        <p className="text-[#94a3b8] text-[0.84rem] leading-[1.6] mb-4 flex-1">
           {project.desc}
         </p>
         <div className="flex flex-wrap gap-[6px]">

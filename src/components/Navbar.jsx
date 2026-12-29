@@ -56,7 +56,7 @@ export default function Navbar() {
         {/* Logo */}
         <button
           onClick={() => scrollTo('home')}
-          className="font-mono text-xl font-bold text-grad transition-opacity duration-200 hover:opacity-80"
+          className="inline-flex items-center min-h-[44px] font-mono text-xl font-bold text-grad transition-opacity duration-200 hover:opacity-80"
         >
           &lt;Dev /&gt;
         </button>

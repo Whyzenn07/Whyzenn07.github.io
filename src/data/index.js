@@ -5,14 +5,14 @@
 
 import juraganTokenImg from "../assets/projects/juragan-token.jpg";
 import wisataMerapiImg from "../assets/projects/wisata-merapi.jpg";
-import absensikuSvg    from "../assets/projects/absensiku.svg";
-import neuralBookSvg   from "../assets/projects/neural-book.svg";
-import getconnectxSvg  from "../assets/projects/getconnectx.svg";
-import malwareMlSvg        from "../assets/projects/malware-ml.svg";
-import rfmAnalyticsSvg     from "../assets/projects/rfm-analytics.svg";
-import cosanKopiSvg        from "../assets/projects/cosan-kopi.svg";
-import skipsUniSvg         from "../assets/projects/skips-uni.svg";
-import wazuhSocSvg         from "../assets/projects/wazuh-soc.svg";
+import absensikuImg    from "../assets/projects/absensiku.jpg";
+import neuralBookImg   from "../assets/projects/neural-book.jpg";
+import getconnectxImg  from "../assets/projects/getconnectx.jpg";
+import malwareMlSvg    from "../assets/projects/malware-ml.svg";
+import rfmAnalyticsSvg from "../assets/projects/rfm-analytics.svg";
+import cosanKopiImg    from "../assets/projects/cosan-kopi.jpg";
+import skipsUniImg     from "../assets/projects/skips-uni.jpg";
+import wazuhSocImg     from "../assets/projects/wazuh-soc.jpg";
 
 export const profile = {
   name: "Wahyu Argo Mulyo",
@@ -84,7 +84,7 @@ export const projects = [
     title: "Absensiku – QR Code Attendance",
     desc: "Sistem presensi perkuliahan berbasis QR Code dinamis & Progressive Web App (PWA) dengan otentikasi role, pelaporan kehadiran, dan backend Laravel 13.",
     tech: ["Laravel 13", "PHP", "Blade", "MySQL", "PWA", "QR Scanner"],
-    image: absensikuSvg,
+    image: absensikuImg,
     github: "https://github.com/Whyzenn07/Absensiku",
     demo: "https://absensiku-whyzenn07s-projects.vercel.app",
     demoLabel: "Coba Live Demo",
@@ -98,7 +98,7 @@ export const projects = [
     title: "Neural Book Software (SKIPS OCR)",
     desc: "Aplikasi web pemecah PDF buku per bab dengan ekstraksi OCR paralel multi-thread, pemulihan sesi otomatis, serta batch export ke format PDF & Markdown (.zip).",
     tech: ["Python", "FastAPI", "React", "Vite", "OCR", "Docker"],
-    image: neuralBookSvg,
+    image: neuralBookImg,
     github: "https://github.com/Whyzenn07/Neural-Book-Software",
     demo: "https://whyzenn07.github.io/Neural-Book-Software/",
     demoLabel: "Live UI Demo",
@@ -112,7 +112,7 @@ export const projects = [
     title: "Get Connectx — Community & Media Portal",
     desc: "Portal editorial, forum, dan komunitas online dengan fitur artikel interaktif, grup komunitas (Youzify), dark mode toggle, serta integrasi e-commerce & newsletter.",
     tech: ["WordPress", "PHP", "Elementor", "WooCommerce", "MySQL"],
-    image: getconnectxSvg,
+    image: getconnectxImg,
     github: "",
     demo: "https://getconnectx.com",
     demoLabel: "Kunjungi Website",
@@ -152,7 +152,7 @@ export const projects = [
     title: "COSAN — Coffee Sanctuary Yogyakarta",
     desc: "Website resmi konsep coffee sanctuary & ruang WFC Yogyakarta dengan katalog menu interaktif, keranjang pesanan (Cart Drawer), informasi 5 outlet, galeri, serta reservasi.",
     tech: ["Next.js", "React", "TypeScript", "CSS"],
-    image: cosanKopiSvg,
+    image: cosanKopiImg,
     github: "",
     demo: "https://cosan-kopi-jogja-web.vercel.app",
     demoLabel: "Coba Live Demo",
@@ -166,7 +166,7 @@ export const projects = [
     title: "SKIPS University — B.Tech CS Landing Page",
     desc: "Landing page admisi universitas B.Tech Computer Science & IT (kolaborasi IBM) dengan 20+ section modular, ticker interaktif, modal pendaftaran tervalidasi Zod, dan optimasi gambar AVIF/WebP.",
     tech: ["Next.js", "React", "TypeScript", "Tailwind CSS"],
-    image: skipsUniSvg,
+    image: skipsUniImg,
     github: "",
     demo: "https://skips-university-landing-page.vercel.app",
     demoLabel: "Coba Live Demo",
@@ -180,7 +180,7 @@ export const projects = [
     title: "Wazuh SIEM — SOC Threat Detection & ISO 27001 Lab",
     desc: "Lab SOC teranonimisasi (1,16M+ event): 18 rule XML kustom (100049–100095), 11 decoder log, pemetaan MITRE ATT&CK, matriks kepatuhan ISO/IEC 27001:2022, dan dashboard interaktif.",
     tech: ["Wazuh SIEM", "MITRE ATT&CK", "ISO 27001", "XML Rules", "Linux", "React"],
-    image: wazuhSocSvg,
+    image: wazuhSocImg,
     github: "https://github.com/Whyzenn07/wazuh-soc-threat-intel-lab",
     demo: "https://wazuh-soc-threat-intel-lab.vercel.app",
     demoLabel: "Coba Live Demo",

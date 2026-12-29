@@ -32,7 +32,7 @@ export default function About() {
         <h2 className="text-[clamp(2rem,4vw,2.8rem)] font-extrabold text-white tracking-[-1px] mb-[14px]">
           About <span className="text-grad">Me</span>
         </h2>
-        <p className="text-[#64748b] text-[1rem] max-w-[500px] mx-auto leading-[1.7]">
+        <p className="text-[#94a3b8] text-[1rem] max-w-[500px] mx-auto leading-[1.7]">
           Passionate developer dari Semarang yang suka membangun produk digital yang bermakna.
         </p>
       </div>
@@ -63,7 +63,7 @@ export default function About() {
                           shadow-[0_8px_32px_rgba(0,0,0,0.5),0_0_0_1px_rgba(0,200,255,0.05)]
                           backdrop-blur-[10px]">
             <div className="text-[1.5rem] font-extrabold text-grad leading-none number-glow">1+</div>
-            <div className="text-[0.72rem] text-[#64748b] font-semibold mt-[2px]">Year Exp.</div>
+            <div className="text-[0.72rem] text-[#94a3b8] font-semibold mt-[2px]">Year Exp.</div>
           </div>
 
           {/* Floating: Projects */}
@@ -72,7 +72,7 @@ export default function About() {
                           rounded-[16px] px-[18px] py-[14px]
                           shadow-[0_8px_32px_rgba(0,0,0,0.5),0_0_0_1px_rgba(0,200,255,0.05)]">
             <div className="text-[1.5rem] font-extrabold text-grad leading-none number-glow">15+</div>
-            <div className="text-[0.72rem] text-[#64748b] font-semibold mt-[2px]">Projects</div>
+            <div className="text-[0.72rem] text-[#94a3b8] font-semibold mt-[2px]">Projects</div>
           </div>
         </div>
 
@@ -83,7 +83,7 @@ export default function About() {
           </h3>
 
           {profile.bio.map((para, i) => (
-            <p key={i} className="text-[#64748b] text-[0.97rem] leading-[1.85] mb-4">{para}</p>
+            <p key={i} className="text-[#94a3b8] text-[0.97rem] leading-[1.85] mb-4">{para}</p>
           ))}
 
           {/* Info Grid — menggunakan CSS class, bukan Tailwind responsive prefix */}
@@ -113,7 +113,7 @@ export default function About() {
           </div>
 
           {/* Tech Tags */}
-          <p className="text-[0.82rem] font-bold text-[#64748b] uppercase tracking-[0.08em] mb-3">Tech Stack</p>
+          <p className="text-[0.82rem] font-bold text-[#94a3b8] uppercase tracking-[0.08em] mb-3">Tech Stack</p>
           <div className="flex flex-wrap gap-2 mb-8">
             {['React','Next.js','TypeScript','Laravel','Node.js','Python','MySQL','PostgreSQL','Tailwind CSS','Docker','Git'].map(t => (
               <span key={t}

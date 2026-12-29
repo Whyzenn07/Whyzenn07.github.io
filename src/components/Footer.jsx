@@ -30,11 +30,11 @@ export default function Footer() {
         >
           <button
             onClick={() => scrollTo("home")}
-            className="font-mono text-xl font-bold text-grad hover:opacity-80 transition-opacity duration-200"
+            className="inline-flex items-center min-h-[44px] font-mono text-xl font-bold text-grad hover:opacity-80 transition-opacity duration-200"
           >
             &lt;Dev /&gt;
           </button>
-          <p className="text-[#64748b] text-[0.88rem] leading-[1.7] mt-[14px] max-w-[280px]">
+          <p className="text-[#94a3b8] text-[0.88rem] leading-[1.7] mt-[14px] max-w-[280px]">
             Building digital experiences dengan passion dan precision. Mari
             ciptakan sesuatu yang luar biasa bersama!
           </p>
@@ -90,7 +90,7 @@ export default function Footer() {
               <li key={link.href}>
                 <button
                   onClick={() => scrollTo(link.href)}
-                  className="text-[#64748b] text-[0.88rem] py-1.5 hover:text-[#00c8ff]
+                  className="text-[#94a3b8] text-[0.88rem] min-h-[44px] py-2 hover:text-[#00c8ff]
                              hover:translate-x-1 transition-all duration-200 flex items-center gap-1"
                 >
                   <span className="text-[#00c8ff] opacity-0 hover-show">›</span>
@@ -112,7 +112,7 @@ export default function Footer() {
           <div className="space-y-[4px]">
             <a
               href={`mailto:${profile.email}`}
-              className="flex items-center gap-2 py-1.5 text-[#64748b] text-[0.85rem] break-all sm:break-normal
+              className="flex items-center gap-2 min-h-[44px] py-2 text-[#94a3b8] text-[0.85rem] break-all sm:break-normal
                          hover:text-[#00c8ff] transition-colors duration-200"
             >
               <EmailIcon />
@@ -122,7 +122,7 @@ export default function Footer() {
               href={profile.locationMapUrl}
               target="_blank"
               rel="noreferrer"
-              className="flex items-center gap-2 py-1.5 text-[#64748b] text-[0.85rem]
+              className="flex items-center gap-2 min-h-[44px] py-2 text-[#94a3b8] text-[0.85rem]
                          hover:text-[#00c8ff] transition-colors duration-200"
             >
               <LocationSm />
@@ -141,7 +141,7 @@ export default function Footer() {
       {/* Bottom */}
       <div
         className="flex flex-col md:flex-row justify-between items-center text-center md:text-left
-                      text-[#64748b] text-[0.8rem] max-w-[1200px] mx-auto gap-2"
+                      text-[#94a3b8] text-[0.8rem] max-w-[1200px] mx-auto gap-2"
       >
         <span>© 2026 {profile.name}. All rights reserved.</span>
         <span>Built with React + Vite + Tailwind CSS</span>
